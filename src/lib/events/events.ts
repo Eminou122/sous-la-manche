@@ -3,7 +3,8 @@ import { CROSSING_DURATION_MS, computeElapsed, observe, type PassengerSession } 
 export type EventId = 'british-control' | 'tunnel' | 'remous' | 'family-break' | 'french-return' | 'arrival'
 /** auto: fired on time while watched. catch-up: found overdue (reload, sleeping tab) and applied silently. */
 export type EventSource = 'auto' | 'catch-up' | 'manual' | 'jury-clock'
-export type EventRecord = { at: number; source: EventSource }
+/** `superseded`: recorded for the timeline, but its state change was already overtaken (see SUPERSEDED_BY). */
+export type EventRecord = { at: number; source: EventSource; superseded?: true }
 export type EventLog = Partial<Record<EventId, EventRecord>>
 
 const MIN = 60_000
@@ -28,9 +29,19 @@ export function nextStamp(session: PassengerSession, now: number): number {
 }
 
 /** Idempotent: an event already recorded, or any event after completion, is a no-op. */
+/**
+ * Persistent transitions and the later transition that reverses them. If the jury has already triggered the later one,
+ * the timetable must not drag the story backwards: the earlier one, when it comes due on schedule, changes nothing.
+ */
+export const SUPERSEDED_BY: Partial<Record<EventId, EventId>> = { 'british-control': 'french-return', tunnel: 'french-return' }
+
 export function recordEvent(session: PassengerSession, id: EventId, source: EventSource, at: number, now: number): PassengerSession {
   if (session.events[id] || session.completedAt !== null) return session
-  const next = { ...session, events: { ...session.events, [id]: { at, source } } }
+  const later = SUPERSEDED_BY[id]
+  // A manual trigger is an explicit jury choice and always applies (latest manual transition wins).
+  const superseded = source !== 'manual' && later !== undefined && session.events[later] !== undefined
+  const record: EventRecord = superseded ? { at, source, superseded: true } : { at, source }
+  const next = { ...session, events: { ...session.events, [id]: record } }
   return id === 'arrival' ? { ...next, storedElapsedMs: computeElapsed(session, now), completedAt: now } : next
 }
 

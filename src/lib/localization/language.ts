@@ -14,7 +14,7 @@ export function latestLanguageEvent(events: EventLog | undefined): LanguagePrefe
   let latest: LanguagePreference | null = null
   for (const [id, lang] of Object.entries(LANGUAGE_EVENTS) as [EventId, Lang][]) {
     const record = events?.[id]
-    if (record && (!latest || record.at > latest.at)) latest = { lang, at: record.at }
+    if (record && !record.superseded && (!latest || record.at > latest.at)) latest = { lang, at: record.at }
   }
   return latest
 }

@@ -164,3 +164,54 @@ describe('event scheduler', () => {
     expect(app.engine.getSnapshot().session!.events.tunnel).toBeUndefined()
   })
 })
+
+describe('jury jumps ahead of the timetable', () => {
+  it('a scheduled tunnel after an early French return does not drag the crossing back offline', () => {
+    const app = setup()
+    app.engine.startCrossing()
+    app.advance(3 * MIN)
+    app.engine.triggerEvent('french-return') // jury jumps to the end of the story
+    app.observed.length = 0
+    for (let s = 0; s < 5 * 60; s++) app.advance(1000) // 07:00 passes while watched
+    const snap = app.engine.getSnapshot()
+    expect(snap.session!.events.tunnel).toMatchObject({ source: 'auto', superseded: true })
+    expect(snap).toMatchObject({ base: 'connected', scenario: 'connected', tunnel: false, language: 'fr' })
+    expect(app.observed).toEqual([expect.objectContaining({ id: 'tunnel', silent: true })]) // no notice
+  })
+
+  it('the same holds for the jury clock and for catch-up after a reload', () => {
+    const app = setup()
+    app.engine.startCrossing()
+    app.engine.triggerEvent('french-return')
+    app.engine.jury.setMultiplier(60)
+    app.engine.jury.resume()
+    app.clock.now += 8_000 // 8 virtual minutes
+    app.engine.jury.tick()
+    expect(app.engine.getSnapshot().session!.events.tunnel).toMatchObject({ source: 'jury-clock', superseded: true })
+    expect(app.engine.getSnapshot().base).toBe('connected')
+
+    const other = setup()
+    other.engine.startCrossing()
+    other.engine.triggerEvent('french-return')
+    other.clock.now += 12 * MIN
+    other.reload().engine.tick()
+    expect(other.engine.getSnapshot().session!.events.tunnel).toMatchObject({ source: 'catch-up', superseded: true })
+    expect(other.engine.getSnapshot().tunnel).toBe(false)
+  })
+
+  it('a manual trigger always applies: the latest manual transition still wins', () => {
+    const app = setup()
+    app.engine.startCrossing()
+    app.engine.triggerEvent('french-return')
+    app.engine.triggerEvent('tunnel')
+    expect(app.engine.getSnapshot().session!.events.tunnel!.superseded).toBeUndefined()
+    expect(app.engine.getSnapshot()).toMatchObject({ base: 'offline', tunnel: true })
+  })
+
+  it('in normal order nothing is superseded', () => {
+    const app = setup()
+    app.engine.startCrossing()
+    for (let t = 0; t < 36 * 60; t++) app.advance(1000)
+    expect(Object.values(app.engine.getSnapshot().session!.events).some((e) => e.superseded)).toBe(false)
+  })
+})

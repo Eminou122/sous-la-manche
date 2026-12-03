@@ -62,7 +62,7 @@ export function JuryPage() {
               <tr key={id} data-event={id} data-fired={Boolean(record)}>
                 <th scope="row" className="font-normal">{name}</th>
                 <td className="font-mono">{formatClock(atMs)}</td>
-                <td>{record ? t('jury.fired', { source: t(`jury.source.${record.source}`) }) : t('jury.pending')}</td>
+                <td>{record ? t(record.superseded ? 'jury.superseded' : 'jury.fired', { source: t(`jury.source.${record.source}`) }) : t('jury.pending')}</td>
                 <td>
                   <button type="button" disabled={!active || Boolean(record)} onClick={() => engine.triggerEvent(id)} aria-label={t('jury.trigger', { name })}
                     className="rounded border border-current px-2 py-0.5 disabled:opacity-60">▶</button>

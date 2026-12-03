@@ -68,7 +68,7 @@ export function createEngine(store: KeyValueStore, now: () => number = Date.now,
       if (known.has(key)) continue
       known.add(key)
       // Events already stored when the page loaded are history: never replayed.
-      if (previous) observed.push({ id, record, silent: record.source === 'catch-up', previousLanguage: previous.language, language: snapshot.language })
+      if (previous) observed.push({ id, record, silent: record.source === 'catch-up' || record.superseded === true, previousLanguage: previous.language, language: snapshot.language })
     }
     listeners.forEach((listener) => listener())
     observed.forEach((event) => eventListeners.forEach((listener) => listener(event)))

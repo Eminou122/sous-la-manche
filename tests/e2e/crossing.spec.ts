@@ -138,3 +138,16 @@ test('clock moved backwards: time freezes and a warning is shown', async ({ page
   await expect(page.getByTestId('clock-warning')).toBeVisible()
   await expect(page.getByTestId('elapsed')).toHaveText('10:00')
 })
+
+test('jury jumps to French return early: the scheduled tunnel no longer drags the crossing offline', async ({ page }) => {
+  await page.clock.install()
+  await page.goto('/jury')
+  await page.getByRole('button', { name: 'Démarrer une traversée' }).click()
+  await page.getByRole('button', { name: 'Trigger: Return to French interface' }).click()
+  await page.getByRole('button', { name: 'Vitesse ×60' }).click()
+  await page.clock.runFor(8_000) // 07:00 passes on the demo clock
+  await expect(page.locator('tr[data-event="tunnel"]')).toContainText('sans effet')
+  await expect(page.getByTestId('jury-scenario')).toHaveAttribute('data-state', 'connected')
+  await expect(page.locator('[data-atmosphere]')).toHaveAttribute('data-atmosphere', 'normal')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
+})

@@ -16,7 +16,7 @@ export type ScenarioState = {
 }
 
 export function resolveScenario(events: EventLog, override: ConnectivityScenario | null, now: number): ScenarioState {
-  const tunnelAt = events.tunnel?.at ?? -Infinity
+  const tunnelAt = events.tunnel && !events.tunnel.superseded ? events.tunnel.at : -Infinity
   const frenchAt = events['french-return']?.at ?? -Infinity
   const base = tunnelAt > frenchAt ? 'offline' : 'connected'
   const remous = events.remous

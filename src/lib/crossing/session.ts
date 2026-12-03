@@ -41,7 +41,7 @@ export function isPassengerSession(value: unknown): value is PassengerSession {
     isFiniteNumber(value.lastObservedAt) &&
     (value.completedAt === null || isFiniteNumber(value.completedAt)) &&
     isRecord(value.events) &&
-    Object.values(value.events).every((e) => isRecord(e) && isFiniteNumber(e.at) && typeof e.source === 'string')
+    Object.values(value.events).every((e) => isRecord(e) && isFiniteNumber(e.at) && typeof e.source === 'string' && (e.superseded === undefined || e.superseded === true))
   )
 }
 
