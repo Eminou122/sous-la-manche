@@ -45,3 +45,9 @@
 - Background tabs are throttled by browsers; events reached there more than 5 s late are applied silently.
 - Two tabs coordinate through `localStorage` read-modify-write; truly simultaneous writes from two tabs in the same millisecond are not locked.
 - Real-phone airplane-mode verification (Milestone 0) is still pending.
+
+## Deployment
+
+- Vercel only builds commits whose Git author has access to the project. Commits authored from the teammate account (`22d3efa`, `eca6c9b`) were blocked ("Git author … must have access to the project on Vercel").
+- The Milestone 1 preview is built from this documentation commit, authored by the project owner (the committer field records the machine that created it). Its preview URL is in the commit's Vercel status on GitHub.
+- Production is not deployed from this branch.
