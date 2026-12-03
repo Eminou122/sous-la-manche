@@ -31,7 +31,7 @@ test('after preparation: offline reload and offline navigation work', async ({ p
     await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible()
   }
   // Full document loads, answered by the service worker's app shell.
-  for (const [path, heading] of [['/jury', 'Démonstration jury'], ['/crossing/museum/ocean-2046', 'Exposition : ocean-2046'], ['/', 'Sous la Manche']]) {
+  for (const [path, heading] of [['/jury', 'Démonstration jury'], ['/crossing/museum/le-reve', 'Deux siècles de rêves'], ['/', 'Sous la Manche']]) {
     await page.goto(path)
     await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible()
   }

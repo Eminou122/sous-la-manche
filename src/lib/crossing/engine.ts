@@ -4,6 +4,7 @@ import { EVENTS, runScheduler, triggerEvent, type EventId, type EventRecord, typ
 import { resolveScenario, type ScenarioState } from '../connectivity/scenario'
 import type { ConnectivityScenario } from '../connectivity/connectivity'
 import { isLanguagePreference, preferenceStamp, resolveLanguage, type Lang } from '../localization/language'
+import { answerQuiz, bindProgress, isMuseumProgress, solveClue, visit, type MuseumProgress } from '../museum/progress'
 import { DEFAULT_JURY, isJuryState, juryElapsed, pauseClock, resumeClock, setMultiplier, type JuryClock, type JuryState, type Multiplier } from '../jury/juryClock'
 
 export type Snapshot = ScenarioState & {
@@ -16,6 +17,9 @@ export type Snapshot = ScenarioState & {
   language: Lang
   override: ConnectivityScenario | null
   jury: { virtualElapsedMs: number; multiplier: Multiplier; running: boolean }
+  progress: MuseumProgress
+  /** The family break has opened the treasure hunt for this crossing. */
+  huntOpen: boolean
 }
 
 /** An event this page has just observed. `silent` (catch-up) events update state but must not replay effects. */
@@ -37,6 +41,11 @@ export function createEngine(store: KeyValueStore, now: () => number = Date.now,
   const loadJury = (): JuryState => readJson(store, KEYS.jury, isJuryState) ?? DEFAULT_JURY
   const saveJury = (jury: JuryState) => writeJson(store, KEYS.jury, jury)
   const loadPreference = () => readJson(store, KEYS.language, isLanguagePreference)
+  const loadProgress = () => bindProgress(readJson(store, KEYS.museum, isMuseumProgress), loadSession()?.id ?? null)
+  function updateProgress(update: (progress: MuseumProgress) => MuseumProgress) {
+    writeJson(store, KEYS.museum, update(loadProgress()))
+    refresh()
+  }
 
   const juryClock = (jury: JuryState): JuryClock => ({ virtualElapsedMs: jury.virtualElapsedMs, multiplier: jury.multiplier, runningSince: juryRunningSince })
 
@@ -55,6 +64,8 @@ export function createEngine(store: KeyValueStore, now: () => number = Date.now,
       language: resolveLanguage(session?.events, loadPreference()),
       override: jury.override,
       jury: { virtualElapsedMs: juryElapsed(juryClock(jury), t), multiplier: jury.multiplier, running: juryRunningSince !== null },
+      progress: loadProgress(),
+      huntOpen: session?.events['family-break'] !== undefined,
     }
   }
 
@@ -132,6 +143,20 @@ export function createEngine(store: KeyValueStore, now: () => number = Date.now,
     setOverride(override: ConnectivityScenario | null) {
       saveJury({ ...loadJury(), override })
       refresh()
+    },
+    visitExhibit: (id: string) => updateProgress((p) => visit(p, id)),
+    answerQuiz: (id: string, choice: number) => updateProgress((p) => answerQuiz(p, id, choice)),
+    /** Hunt answers count only during an active crossing once the family break has opened it. */
+    solveClue(index: number, choice: number): boolean {
+      const session = loadSession()
+      if (!isActive(session) || !session.events['family-break']) return false
+      let correct = false
+      updateProgress((p) => {
+        const result = solveClue(p, index, choice)
+        correct = result.correct
+        return result.progress
+      })
+      return correct
     },
     jury: {
       tick: juryTick,

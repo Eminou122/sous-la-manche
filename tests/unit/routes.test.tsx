@@ -12,11 +12,12 @@ describe('routes', () => {
     ['/prepare', 'Préparer la traversée'],
     ['/crossing', 'Traversée'],
     ['/crossing/museum', 'Musée embarqué'],
-    ['/crossing/museum/ocean-2046', 'Exposition : ocean-2046'],
+    ['/crossing/museum/le-reve', 'Deux siècles de rêves'],
     ['/crossing/hunt', 'Chasse au trésor'],
     ['/arrival', 'Arrivée'],
     ['/jury', 'Démonstration jury'],
     ['/nope', 'Page introuvable'],
+    ['/crossing/museum/nope', 'Salle introuvable'],
   ])('%s renders "%s"', async (path, heading) => {
     render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: [path] })} />)
     expect(await screen.findByRole('heading', { level: 1, name: heading })).toBeTruthy()

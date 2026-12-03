@@ -68,17 +68,17 @@ export function CrossingRuntime() {
   return (
     <>
       {snapshot.clockWarning && (
-        <p role="alert" data-testid="clock-warning" className="mt-2 rounded border border-current p-2 text-sm">
+        <p role="alert" data-testid="clock-warning" className="mt-2 rounded-xl border border-gold/60 bg-gold/10 p-2 text-sm">
           {t('clock.warning')}
         </p>
       )}
-      <section aria-label={t('notices.label')} className="fixed inset-x-2 bottom-2 z-20 mx-auto max-w-xl">
+      <section aria-label={t('notices.label')} className="fixed inset-x-3 bottom-3 z-40 mx-auto max-w-xl">
         <div role="status" aria-live="polite" data-testid="notices" className="flex flex-col gap-2">
           {notices.map((notice) => (
-            <div key={notice.key} data-event={notice.id} className="rounded bg-navy p-3 text-sand shadow-lg">
+            <div key={notice.key} data-event={notice.id} className="rise rounded-2xl border border-glow/40 bg-abyss/95 p-4 text-sand shadow-[0_0_40px_-10px_rgba(103,232,249,0.6)] backdrop-blur">
               <p>{t(`notice.${notice.id}`)}</p>
               {notice.undoTo && (
-                <button type="button" onClick={() => undo(notice)} className="mt-2 rounded border border-sand px-3 py-1 underline">
+                <button type="button" onClick={() => undo(notice)} className="btn btn-primary mt-3 min-h-0 py-1.5 text-sm">
                   {t(notice.undoTo === 'fr' ? 'undo.fr' : 'undo.en')}
                 </button>
               )}
@@ -87,7 +87,7 @@ export function CrossingRuntime() {
         </div>
       </section>
       {snapshot.degradedOverlay && (
-        <div data-testid="degraded-overlay" className="pointer-events-none fixed inset-x-0 top-0 z-10 bg-amber-200 p-2 text-center font-semibold text-navy">
+        <div data-testid="degraded-overlay" className="pointer-events-none fixed inset-x-0 top-0 z-40 bg-amber-200 p-2 text-center font-semibold text-navy">
           {t('overlay.degraded')}
         </div>
       )}

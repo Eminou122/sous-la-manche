@@ -26,7 +26,7 @@ export function StatusBar() {
   const Icon = ICONS[actual]
   const scenario = snapshot.degradedOverlay && !snapshot.override ? t('scenario.remous') : t(`scenario.${snapshot.scenario}`)
   return (
-    <div className="mt-2 flex flex-wrap items-center gap-4 text-sm">
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs opacity-90">
       {/* Truthful device connectivity, independent of the simulated crossing scenario. */}
       <p role="status" data-testid="actual-connectivity" data-state={actual} className="flex items-center gap-1">
         <Icon aria-hidden="true" size={16} /> {t(`actual.${actual}`)}
@@ -39,7 +39,7 @@ export function StatusBar() {
       {reg && shouldShowUpdateBanner(pathname, snapshot.active, updateWaiting) && (
         <p data-testid="update-available">
           {t('update.available')}{' '}
-          <button type="button" className="underline" onClick={() => applyUpdate(reg)}>
+          <button type="button" className="ml-1 rounded-full bg-gold px-2 py-0.5 font-semibold text-abyss" onClick={() => applyUpdate(reg)}>
             {t('update.install')}
           </button>
         </p>

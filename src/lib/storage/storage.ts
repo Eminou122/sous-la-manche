@@ -3,6 +3,7 @@ export const KEYS = {
   passenger: 'slm.passenger.v1',
   jury: 'slm.jury.v1',
   language: 'slm.language.v1',
+  museum: 'slm.museum.v1',
 } as const
 
 export type KeyValueStore = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>

@@ -6,7 +6,7 @@ const ROUTES = [
   ['/prepare', 'Préparer la traversée'],
   ['/crossing', 'Traversée'],
   ['/crossing/museum', 'Musée embarqué'],
-  ['/crossing/museum/ocean-2046', 'Exposition : ocean-2046'],
+  ['/crossing/museum/le-reve', 'Deux siècles de rêves'],
   ['/crossing/hunt', 'Chasse au trésor'],
   ['/arrival', 'Arrivée'],
   ['/jury', 'Démonstration jury'],
