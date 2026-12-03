@@ -1,10 +1,12 @@
 import { Link } from 'react-router'
+import { useT } from '../app/engine'
 
 export function NotFoundPage() {
+  const t = useT()
   return (
     <section>
-      <h1 className="text-2xl font-bold">Page introuvable</h1>
-      <p className="mt-2"><Link to="/" className="underline">Retour à l’accueil</Link></p>
+      <h1 className="text-2xl font-bold">{t('notFound.title')}</h1>
+      <p className="mt-2"><Link to="/" className="underline">{t('notFound.back')}</Link></p>
     </section>
   )
 }

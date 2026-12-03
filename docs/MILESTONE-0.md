@@ -43,7 +43,7 @@ The tests were checked against deliberate regressions: a catch-all rewrite makes
 - Service-worker tests run in Chromium only (Playwright supports service workers only there). Firefox and Safari are untested.
 - Offline behaviour depends on the first online visit completing the install. `/prepare` reports "not controlled" until then; reloading fixes it.
 - Navigations are always answered from the cached shell, so a new deployment reaches visitors only through the service-worker update, not by reloading. This is intended.
-- The update banner currently appears on every page. Restricting it to the landing page when no crossing is active belongs to Milestone 1, once sessions exist.
+- The update banner appears only on the landing page when no crossing is active (Milestone 1).
 - `lucide-react` is used only for the connectivity icon so far.
 
 ## Deployment verification

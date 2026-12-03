@@ -82,13 +82,27 @@ test.describe('update detection', () => {
     try {
       writeFileSync(swPath, original.replace(/const VERSION = "([0-9a-f]+)"/, 'const VERSION = "$1-next"'))
       await page.evaluate(async () => (await navigator.serviceWorker.getRegistration())!.update())
+      const isWaiting = () => page.evaluate(async () => Boolean((await navigator.serviceWorker.getRegistration())!.waiting))
+      await expect.poll(isWaiting).toBe(true)
+      // Banner only on the landing page.
+      await expect(page.getByTestId('update-available')).toHaveCount(0)
+      await page.goto('/')
       await expect(page.getByTestId('update-available')).toBeVisible()
-      // Still served by the old worker until the visitor accepts.
-      const waiting = await page.evaluate(async () => Boolean((await navigator.serviceWorker.getRegistration())!.waiting))
-      expect(waiting).toBe(true)
 
+      // Never during an active crossing: hidden, and the old worker keeps serving across reloads.
+      await page.getByRole('button', { name: 'Commencer la traversée' }).click()
+      await page.goto('/')
+      await expect(page.getByRole('link', { name: 'Resume the current crossing' })).toBeVisible()
+      await expect(page.getByTestId('update-available')).toHaveCount(0)
+      expect(await isWaiting()).toBe(true)
+
+      // Once no crossing is active, the visitor chooses when to install.
+      await page.evaluate(() => localStorage.removeItem('slm.passenger.v1'))
+      await page.reload()
+      await expect(page.getByTestId('update-available')).toBeVisible()
       await page.getByRole('button', { name: 'Installer' }).click()
       await page.waitForEvent('load')
+      await page.goto('/prepare')
       await page.getByRole('button', { name: 'Vérifier la disponibilité hors ligne' }).click()
       await expect(page.getByTestId('readiness')).toContainText('-next')
       expect(await page.getByTestId('readiness').textContent()).not.toBe(firstVersion)

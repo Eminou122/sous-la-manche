@@ -1,3 +1,4 @@
+import type { Translate } from '../localization/messages'
 import { SW_PATH, askPrecacheInfo, waitForController, type PrecacheInfo } from './serviceWorker'
 
 export type OfflineReadiness = 'not-prepared' | 'preparing' | 'ready' | 'error'
@@ -46,19 +47,18 @@ export async function verifyOfflineReadiness(): Promise<ReadinessReport> {
 
 const fail = (failure: ReadinessFailure): ReadinessReport => ({ ok: false, failure })
 
-export function describeFailure(failure: ReadinessFailure): string {
+export function describeFailure(failure: ReadinessFailure, t: Translate): string {
   switch (failure.code) {
     case 'unsupported':
-      return 'Ce navigateur ne prend pas en charge le mode hors ligne (service worker ou Cache Storage absent).'
     case 'not-controlled':
-      return "La page n'est pas encore contrôlée par le service worker. Rechargez la page puis réessayez."
+      return t(`readiness.${failure.code}`)
     case 'no-response':
-      return `Le service worker ne répond pas (${failure.detail}).`
+      return t('readiness.no-response', { detail: failure.detail })
     case 'cache-missing':
-      return `Le cache ${failure.cacheName} est introuvable.`
+      return t('readiness.cache-missing', { detail: failure.cacheName })
     case 'resources-missing':
-      return `Ressources manquantes : ${failure.missing.join(', ')}`
+      return t('readiness.resources-missing', { detail: failure.missing.join(', ') })
     case 'image-unreadable':
-      return `Image de contrôle illisible : ${failure.url}`
+      return t('readiness.image-unreadable', { detail: failure.url })
   }
 }

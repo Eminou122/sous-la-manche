@@ -17,3 +17,4 @@ Requires Node.js 22 or later.
 Run the end-to-end suite against a deployed preview with `BASE_URL=https://<preview-url> npm run test:e2e`; tests that need the local server are skipped.
 
 Offline design and Milestone 0 verification status: [docs/MILESTONE-0.md](docs/MILESTONE-0.md).
+Crossing engine, events, language, jury panel (Milestone 1): [docs/MILESTONE-1.md](docs/MILESTONE-1.md).

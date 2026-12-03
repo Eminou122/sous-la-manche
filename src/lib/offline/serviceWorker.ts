@@ -23,7 +23,12 @@ export function watchForUpdate(registration: ServiceWorkerRegistration, onWaitin
   })
 }
 
-/** Activates a waiting worker. Spec: only offered when no crossing is active (enforced from Milestone 1). */
+/** Update policy: never during an active crossing, and only on the landing page, where the visitor chooses to install. */
+export function shouldShowUpdateBanner(pathname: string, crossingActive: boolean, updateWaiting: boolean): boolean {
+  return updateWaiting && pathname === '/' && !crossingActive
+}
+
+/** Activates a waiting worker; only reachable through the banner gated by shouldShowUpdateBanner. */
 export function applyUpdate(registration: ServiceWorkerRegistration) {
   navigator.serviceWorker.addEventListener('controllerchange', () => window.location.reload(), { once: true })
   registration.waiting?.postMessage({ type: 'SKIP_WAITING' })

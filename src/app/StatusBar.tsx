@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router'
 import { Wifi, WifiLow, WifiOff, CircleHelp } from 'lucide-react'
 import { useActualConnectivity } from '../lib/connectivity/useActualConnectivity'
 import type { ActualConnectivity } from '../lib/connectivity/connectivity'
-import { applyUpdate, registerServiceWorker, watchForUpdate } from '../lib/offline/serviceWorker'
+import { applyUpdate, registerServiceWorker, shouldShowUpdateBanner, watchForUpdate } from '../lib/offline/serviceWorker'
+import { useEngine, useT } from './engine'
 
-const LABELS: Record<ActualConnectivity, { text: string; Icon: typeof Wifi }> = {
-  online: { text: 'Connexion réelle : en ligne', Icon: Wifi },
-  degraded: { text: 'Connexion réelle : instable', Icon: WifiLow },
-  offline: { text: 'Connexion réelle : hors ligne', Icon: WifiOff },
-  unknown: { text: 'Connexion réelle : vérification…', Icon: CircleHelp },
-}
+const ICONS: Record<ActualConnectivity, typeof Wifi> = { online: Wifi, degraded: WifiLow, offline: WifiOff, unknown: CircleHelp }
 
 export function StatusBar() {
+  const t = useT()
+  const { pathname } = useLocation()
+  const snapshot = useEngine()
   const actual = useActualConnectivity()
   const [reg, setReg] = useState<ServiceWorkerRegistration | null>(null)
   const [updateWaiting, setUpdateWaiting] = useState(false)
@@ -23,17 +23,24 @@ export function StatusBar() {
     })
   }, [])
 
-  const { text, Icon } = LABELS[actual]
+  const Icon = ICONS[actual]
+  const scenario = snapshot.degradedOverlay && !snapshot.override ? t('scenario.remous') : t(`scenario.${snapshot.scenario}`)
   return (
     <div className="mt-2 flex flex-wrap items-center gap-4 text-sm">
+      {/* Truthful device connectivity, independent of the simulated crossing scenario. */}
       <p role="status" data-testid="actual-connectivity" data-state={actual} className="flex items-center gap-1">
-        <Icon aria-hidden="true" size={16} /> {text}
+        <Icon aria-hidden="true" size={16} /> {t(`actual.${actual}`)}
       </p>
-      {updateWaiting && reg && (
+      {snapshot.session && (
+        <p data-testid="scenario" data-state={snapshot.scenario} data-degraded={snapshot.degradedOverlay}>
+          {t('scenario.label', { value: scenario })} {snapshot.override && t('scenario.override')}
+        </p>
+      )}
+      {reg && shouldShowUpdateBanner(pathname, snapshot.active, updateWaiting) && (
         <p data-testid="update-available">
-          Mise à jour disponible.{' '}
+          {t('update.available')}{' '}
           <button type="button" className="underline" onClick={() => applyUpdate(reg)}>
-            Installer
+            {t('update.install')}
           </button>
         </p>
       )}
