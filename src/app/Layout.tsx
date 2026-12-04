@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { Landmark, Search, TrainFront } from 'lucide-react'
 import { StatusBar } from './StatusBar'
@@ -21,6 +22,10 @@ export function Layout() {
   const t = useT()
   const { tunnel } = useEngine()
   const wide = useLocation().pathname === '/jury'
+  // The phone's browser bar follows the atmosphere (light ground by day, navy in the tunnel).
+  useEffect(() => {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--bg').trim())
+  }, [tunnel])
   return (
     <div data-atmosphere={tunnel ? 'tunnel' : 'normal'} className="min-h-dvh bg-canvas text-fg">
       <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-primary focus:p-2 focus:text-primary-fg">

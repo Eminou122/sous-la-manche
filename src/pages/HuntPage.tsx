@@ -31,8 +31,7 @@ export function HuntPage() {
     <section data-testid="hunt" data-state={state} data-solved={progress.solved} className="flex flex-col gap-3">
       {state !== 'playing' && (
         <div>
-          <p className="eyebrow">{t('event.family-break')}</p>
-          <h1 className="mt-0.5 text-[28px] font-semibold leading-tight">{t('hunt.title')}</h1>
+          <h1 className="text-[28px] font-semibold leading-tight">{t('hunt.title')}</h1>
         </div>
       )}
       {state === 'no-crossing' && <p className="card p-3.5 text-sub">{t('hunt.noCrossing')}</p>}

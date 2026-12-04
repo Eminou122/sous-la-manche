@@ -25,8 +25,7 @@ export function PreparePage() {
   return (
     <section className="flex flex-col gap-3">
       <div>
-        <p className="eyebrow">{t('nav.prepare')}</p>
-        <h1 className="mt-0.5 text-[28px] font-semibold leading-tight">{t('prepare.title')}</h1>
+        <h1 className="text-[28px] font-semibold leading-tight">{t('prepare.title')}</h1>
         <p className="mt-1 text-[15px] text-sub">{t('prepare.intro')}</p>
       </div>
       <div className="card flex items-center gap-3 p-3">

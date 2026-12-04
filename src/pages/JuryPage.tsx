@@ -34,8 +34,7 @@ export function JuryPage() {
     <section>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow">{t('jury.eyebrow')}</p>
-          <h1 className="mt-3 text-[28px] font-semibold leading-tight">{t('jury.title')}</h1>
+          <h1 className="text-[28px] font-semibold leading-tight">{t('jury.title')}</h1>
           <p className="mt-3 max-w-3xl text-sub">{t('jury.intro')}</p>
         </div>
         <Link to="/crossing" target="_blank" className="btn">{t('jury.openPassenger')} <ExternalLink aria-hidden="true" size={16} /></Link>
@@ -45,12 +44,12 @@ export function JuryPage() {
         <section className={`${card} lg:col-span-2`}>
           <h2 className="flex items-center gap-2 text-lg font-semibold"><Gauge aria-hidden="true" size={20} className="text-primary" /> {t('jury.passenger')}</h2>
           <dl className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3" data-testid="jury-status" data-status={status.split('.').pop()}>
-            <div><dt className="eyebrow">{t('jury.status')}</dt><dd className="mt-1 font-semibold">{t(status)}</dd></div>
-            <div><dt className="eyebrow">{t('crossing.elapsed')}</dt><dd className="mt-1 font-mono text-2xl" data-testid="jury-elapsed">{formatClock(snapshot.elapsedMs)}</dd></div>
-            <div><dt className="eyebrow">{t('crossing.remaining')}</dt><dd className="mt-1 font-mono text-2xl">{formatClock(snapshot.remainingMs)}</dd></div>
-            <div><dt className="eyebrow">{t('jury.language')}</dt><dd className="mt-1">{snapshot.language === 'fr' ? 'Français' : 'English'}</dd></div>
-            <div><dt className="eyebrow">{t('jury.scenario')}</dt><dd className="mt-1" data-testid="jury-scenario" data-state={snapshot.scenario}>{t(`scenario.${snapshot.scenario}`)}</dd></div>
-            <div><dt className="eyebrow">{t('jury.museum')}</dt><dd className="mt-1" data-testid="jury-museum">{t('jury.museumValue', { rooms: progress.visited.length, clues: progress.solved })}</dd></div>
+            <div><dt className="stat-label">{t('jury.status')}</dt><dd className="mt-1 font-semibold">{t(status)}</dd></div>
+            <div><dt className="stat-label">{t('crossing.elapsed')}</dt><dd className="mt-1 font-mono text-2xl" data-testid="jury-elapsed">{formatClock(snapshot.elapsedMs)}</dd></div>
+            <div><dt className="stat-label">{t('crossing.remaining')}</dt><dd className="mt-1 font-mono text-2xl">{formatClock(snapshot.remainingMs)}</dd></div>
+            <div><dt className="stat-label">{t('jury.language')}</dt><dd className="mt-1">{snapshot.language === 'fr' ? 'Français' : 'English'}</dd></div>
+            <div><dt className="stat-label">{t('jury.scenario')}</dt><dd className="mt-1" data-testid="jury-scenario" data-state={snapshot.scenario}>{t(`scenario.${snapshot.scenario}`)}</dd></div>
+            <div><dt className="stat-label">{t('jury.museum')}</dt><dd className="mt-1" data-testid="jury-museum">{t('jury.museumValue', { rooms: progress.visited.length, clues: progress.solved })}</dd></div>
           </dl>
           <div className="mt-4 h-1.5 rounded-full bg-muted" aria-hidden="true">
             <div className="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${(snapshot.elapsedMs / CROSSING_DURATION_MS) * 100}%` }} />

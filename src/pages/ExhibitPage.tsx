@@ -52,9 +52,9 @@ export function ExhibitPage() {
         <div className="flex items-start gap-3 p-3.5">
           <ExhibitIcon name={exhibit.icon} />
           <div>
-            <p className="eyebrow">{t('exhibit.room', { n: index + 1, minutes: exhibit.minutes })}</p>
             <h1 className="text-[24px] font-semibold leading-tight">{pick(exhibit.title, language)}</h1>
             <p className="mt-0.5 text-[15px] text-sub">{pick(exhibit.tagline, language)}</p>
+            <p className="mt-1.5 text-[13px] font-medium text-sub">{t('exhibit.room', { n: index + 1, minutes: exhibit.minutes })}</p>
           </div>
         </div>
       </header>

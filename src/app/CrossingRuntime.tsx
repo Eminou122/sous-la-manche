@@ -5,6 +5,8 @@ import { LANGUAGE_EVENTS, type Lang } from '../lib/localization/language'
 import type { EventId } from '../lib/events/events'
 import type { ArtName } from './artwork'
 import { Art } from './Art'
+import { buzz } from './buzz'
+import { useActualConnectivity } from '../lib/connectivity/useActualConnectivity'
 
 /** Notices and the language undo stay available for this long. */
 export const UNDO_WINDOW_MS = 10_000
@@ -23,6 +25,7 @@ export function CrossingRuntime() {
   const { pathname } = useLocation()
   const pathnameRef = useRef(pathname)
   const [notices, setNotices] = useState<Notice[]>([])
+  const actual = useActualConnectivity()
 
   useEffect(() => {
     pathnameRef.current = pathname
@@ -47,6 +50,8 @@ export function CrossingRuntime() {
         // CSS applies the animation only without prefers-reduced-motion.
         document.documentElement.classList.add('slm-shake')
         later(() => document.documentElement.classList.remove('slm-shake'), SHAKE_MS)
+        // Phones also feel the turbulence, unless the visitor asked for less motion.
+        if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) buzz([60, 40, 60, 40, 90])
       }
     })
     const onStorage = (event: StorageEvent) => {
@@ -71,8 +76,18 @@ export function CrossingRuntime() {
 
   const dismiss = (notice: Notice) => setNotices((current) => current.filter((n) => n !== notice))
 
+  const play = (notice: Notice) => {
+    dismiss(notice)
+    navigate('/crossing/hunt')
+  }
+
   return (
     <>
+      {actual === 'offline' && (
+        <p role="status" data-testid="offline-banner" className="mt-3 rounded-xl border border-line bg-primary-soft p-3 text-sm">
+          {t('offline.banner')}
+        </p>
+      )}
       {snapshot.clockWarning && (
         <p role="alert" data-testid="clock-warning" className="mt-3 rounded-xl border border-warm/40 bg-warm-soft p-3 text-sm text-warm">
           {t('clock.warning')}
@@ -97,7 +112,14 @@ export function CrossingRuntime() {
                         {t(notice.undoTo === 'fr' ? 'undo.fr' : 'undo.en')}
                       </button>
                     )}
-                    <button type="button" onClick={() => dismiss(notice)} className="btn btn-primary flex-1 text-sm">{t('notice.dismiss')}</button>
+                    {notice.id === 'family-break' && pathname !== '/crossing/hunt' && pathname !== '/jury' ? (
+                      <>
+                        <button type="button" onClick={() => dismiss(notice)} className="btn flex-1 text-sm">{t('notice.dismiss')}</button>
+                        <button type="button" onClick={() => play(notice)} data-testid="notice-play" className="btn btn-primary flex-1 text-sm">{t('notice.play')}</button>
+                      </>
+                    ) : (
+                      <button type="button" onClick={() => dismiss(notice)} className="btn btn-primary flex-1 text-sm">{t('notice.dismiss')}</button>
+                    )}
                   </div>
                 </div>
               </div>
