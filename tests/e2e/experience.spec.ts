@@ -13,8 +13,12 @@ async function expectNoAxeViolations(page: Page) {
 test('museum: 6 rooms, room pages, quiz, visits counted, bilingual', async ({ page }) => {
   await page.goto('/crossing/museum')
   await expect(page.locator('[data-exhibit]')).toHaveCount(6)
+  await page.locator('[data-exhibit="trois-tunnels"]').scrollIntoViewIfNeeded()
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
   await page.locator('[data-exhibit="trois-tunnels"]').click()
   await expect(h1(page, 'Trois tunnels, pas un seul')).toBeVisible()
+  // A new page opens at the top, not where the list was scrolled to.
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
   await page.getByRole('button', { name: 'Environ 5 km' }).click()
   await expect(page.getByTestId('quiz')).toContainText('Pas tout à fait')
   await page.getByRole('button', { name: 'Environ 50 km' }).click()
