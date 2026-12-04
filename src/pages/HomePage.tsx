@@ -1,13 +1,14 @@
 import { Link, useNavigate } from 'react-router'
-import { Landmark, Search, WifiOff } from 'lucide-react'
+import { WifiOff } from 'lucide-react'
 import { engine, useEngine, useT } from '../app/engine'
-import { Portal } from '../app/Portal'
+import { Art } from '../app/Art'
+import type { ArtName } from '../app/artwork'
 import type { MessageKey } from '../lib/localization/messages'
 
-const FEATURES: { icon: typeof Landmark; title: MessageKey; body: MessageKey }[] = [
-  { icon: Landmark, title: 'home.museum.title', body: 'home.museum.body' },
-  { icon: Search, title: 'home.hunt.title', body: 'home.hunt.body' },
-  { icon: WifiOff, title: 'home.offline.title', body: 'home.offline.body' },
+const FEATURES: { art?: ArtName; title: MessageKey; body: MessageKey }[] = [
+  { art: 'museum', title: 'home.museum.title', body: 'home.museum.body' },
+  { art: 'map', title: 'home.hunt.title', body: 'home.hunt.body' },
+  { title: 'home.offline.title', body: 'home.offline.body' },
 ]
 
 export function HomePage() {
@@ -19,31 +20,33 @@ export function HomePage() {
     navigate('/crossing')
   }
   return (
-    <div>
-      <section className="grid items-center gap-10 md:grid-cols-[1.1fr_1fr]">
-        <div className="rise">
-          <p className="eyebrow">{t('home.eyebrow')}</p>
-          <h1 className="text-gradient mt-4 text-5xl font-bold leading-[1.05] sm:text-7xl">{t('home.title')}</h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-sand/85">{t('home.tagline')}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            {active ? (
-              <Link to="/crossing" className="btn btn-primary">{t('home.resume')}</Link>
-            ) : (
-              <button type="button" onClick={start} className="btn btn-primary">{t('home.start')}</button>
-            )}
-            <Link to="/prepare" className="btn">{t('home.prepare')}</Link>
-          </div>
+    <div className="flex flex-col gap-3">
+      <div className="rise">
+        <p className="eyebrow">{t('home.eyebrow')}</p>
+        <h1 className="mt-0.5 text-[28px] font-semibold leading-tight">{t('home.title')}</h1>
+        <p className="mt-1 text-[15px] text-sub">{t('home.tagline')}</p>
+      </div>
+      <section className="card rise overflow-hidden">
+        <Art name="hero" className="w-full" />
+        <div className="flex flex-col gap-2 p-3 sm:flex-row">
+          {active ? (
+            <Link to="/crossing" className="btn btn-primary flex-1">{t('home.resume')}</Link>
+          ) : (
+            <button type="button" onClick={start} className="btn btn-primary flex-1">{t('home.start')}</button>
+          )}
+          <Link to="/prepare" className="btn flex-1">{t('home.prepare')}</Link>
         </div>
-        <Portal className="glass aspect-square w-full max-w-md justify-self-center rounded-full!" rings={7}>
-          <span aria-hidden="true" className="float h-16 w-16 rounded-full bg-glow/80 shadow-[0_0_80px_20px_rgba(103,232,249,0.45)]" />
-        </Portal>
       </section>
-      <ul className="mt-16 grid gap-4 sm:grid-cols-3">
-        {FEATURES.map(({ icon: Icon, title, body }, i) => (
-          <li key={title} className="glass rise p-6" style={{ animationDelay: `${0.15 * (i + 1)}s` }}>
-            <Icon aria-hidden="true" className="text-glow" />
-            <h2 className="mt-3 text-xl font-semibold">{t(title)}</h2>
-            <p className="mt-2 text-sand/80">{t(body)}</p>
+      <ul className="grid gap-2">
+        {FEATURES.map(({ art, title, body }) => (
+          <li key={title} className="card flex items-center gap-3 p-3">
+            {art ? <Art name={art} className="w-14 shrink-0 overflow-hidden rounded-[10px]" /> : (
+              <span aria-hidden="true" className="flex size-14 shrink-0 items-center justify-center rounded-[10px] bg-primary-soft text-primary"><WifiOff size={24} /></span>
+            )}
+            <span>
+              <h2 className="text-[15px] font-semibold">{t(title)}</h2>
+              <p className="text-sm text-sub">{t(body)}</p>
+            </span>
           </li>
         ))}
       </ul>

@@ -1,61 +1,97 @@
 @import "tailwindcss";
+@import "./art.css";
 
+/* Colours come from the theme variables below, so every utility follows the atmosphere. */
 @theme {
-  --color-navy: #0b1f3a;
-  --color-abyss: #050b16;
-  --color-sand: #f7f3ec;
-  --color-cyan: #0e7c86;
-  --color-glow: #67e8f9;
-  --color-gold: #f5c97a;
-  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "Cascadia Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --color-canvas: var(--bg);
+  --color-card: var(--card);
+  --color-line: var(--border);
+  --color-muted: var(--muted);
+  --color-fg: var(--fg);
+  --color-sub: var(--sub);
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+  --color-primary-soft: var(--primary-soft);
+  --color-warm: var(--warm);
+  --color-warm-soft: var(--warm-soft);
+  --color-signal: var(--signal);
+  --color-ok: #16a34a;
+  --font-sans: Geist, "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono", "Cascadia Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Jour: the open-air journey (default). */
+:root {
+  color-scheme: light;
+  --bg: #f6f4ef; --card: #ffffff; --border: #e3ded3; --muted: #efebe3; --fg: #0f1b2d; --sub: #4b5565;
+  --primary: #1d4ed8; --primary-fg: #ffffff; --primary-soft: rgb(29 78 216 / 0.08);
+  --warm: #92400e; --warm-soft: #fef3c7; --signal: #d97706;
+  --il-sky-top: #c9e0f1; --il-sky-bot: #eef5fa; --il-sun: #f2b705; --il-cloud: #ffffff; --il-sea: #3a7ca5; --il-sea-deep: #2b5f82;
+  --il-foam: #e8f2f8; --il-cliff: #ffffff; --il-cliff-shade: #d6d7d1; --il-grass: #7fa65a; --il-land: #c9b58f;
+  --il-chalk1: #eae2cf; --il-chalk2: #ded2b8; --il-chalk3: #d0c2a2; --il-strata: #bfae88; --il-tunnel: #263241; --il-ring: #3a4859;
+  --il-train: #f8fafc; --il-train-stripe: #1d4ed8; --il-window: #93c5fd; --il-ship: #0f1b2d; --il-x: #dc2626;
+}
+
+/* Contraste: for visitors who ask the system for more contrast. */
+@media (prefers-contrast: more) {
+  :root {
+    --bg: #ffffff; --card: #ffffff; --border: #111827; --muted: #f3f4f6; --fg: #000000; --sub: #1f2937;
+    --primary: #1e40af; --primary-fg: #ffffff; --primary-soft: rgb(30 64 175 / 0.1);
+    --warm: #7c2d12; --warm-soft: #ffedd5; --signal: #b45309;
+    --il-sky-top: #dbeafe; --il-sky-bot: #ffffff; --il-sun: #facc15; --il-cloud: #ffffff; --il-sea: #1e40af; --il-sea-deep: #1e3a8a;
+    --il-foam: #ffffff; --il-cliff: #ffffff; --il-cliff-shade: #9ca3af; --il-grass: #15803d; --il-land: #a16207;
+    --il-chalk1: #f5f0e6; --il-chalk2: #e7dcc6; --il-chalk3: #d6c5a3; --il-strata: #78716c; --il-tunnel: #000000; --il-ring: #374151;
+    --il-train: #ffffff; --il-train-stripe: #1e40af; --il-window: #1e40af; --il-ship: #000000; --il-x: #b91c1c;
+  }
+}
+
+/* Tunnel: the lights go down while the shuttle is under the sea. */
+:root:has([data-atmosphere="tunnel"]) {
+  color-scheme: dark;
+  --bg: #0e0f12; --card: #16181c; --border: #26292f; --muted: #1d2025; --fg: #f4f2ee; --sub: #a3a7af;
+  --primary: #f5b544; --primary-fg: #241500; --primary-soft: rgb(245 181 68 / 0.12);
+  --warm: #e8c07a; --warm-soft: rgb(232 192 122 / 0.1); --signal: #f59e0b;
+  --il-sky-top: #0e0f12; --il-sky-bot: #1a1d23; --il-sun: #e7e2d6; --il-cloud: #23272e; --il-sea: #1b2a33; --il-sea-deep: #121d24;
+  --il-foam: #3e5664; --il-cliff: #c9c6bf; --il-cliff-shade: #8d8a84; --il-grass: #3b4a3a; --il-land: #4a4740;
+  --il-chalk1: #1a1c20; --il-chalk2: #16181b; --il-chalk3: #121316; --il-strata: #2c2f35; --il-tunnel: #050506; --il-ring: #2a2d33;
+  --il-train: #e7e5e0; --il-train-stripe: #f5b544; --il-window: #f5b544; --il-ship: #8d9199; --il-x: #f87171;
 }
 
 html {
-  background: var(--color-abyss);
-  color-scheme: dark;
+  background: var(--bg);
+  color: var(--fg);
+  transition: background-color 0.6s ease;
 }
 body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3 {
-  font-family: var(--font-display);
-  letter-spacing: -0.015em;
-}
-
-/* Two atmospheres: the open-air journey, and the tunnel's cyan lights. */
-[data-atmosphere] {
-  transition: background 1.2s ease;
-}
-[data-atmosphere="normal"] {
-  background:
-    radial-gradient(1200px 600px at 85% -10%, rgb(14 124 134 / 0.35), transparent 60%),
-    radial-gradient(900px 500px at -10% 10%, rgb(245 201 122 / 0.12), transparent 60%),
-    linear-gradient(180deg, #0b1f3a 0%, #071326 55%, #050b16 100%);
-}
-[data-atmosphere="tunnel"] {
-  background:
-    radial-gradient(800px 400px at 50% 0%, rgb(103 232 249 / 0.16), transparent 70%),
-    repeating-linear-gradient(90deg, transparent 0 180px, rgb(103 232 249 / 0.05) 180px 182px),
-    linear-gradient(180deg, #03070d 0%, #050b16 100%);
+  letter-spacing: -0.02em;
 }
 
 @layer components {
-  .glass {
-    background: rgb(255 255 255 / 0.04);
-    border: 1px solid rgb(255 255 255 / 0.1);
-    border-radius: 1.25rem;
-    backdrop-filter: blur(12px);
-    box-shadow: 0 20px 60px -30px rgb(0 0 0 / 0.8);
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
   }
   .eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--sub);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    height: 1.625rem;
+    padding: 0 0.625rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
     font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--color-glow);
+    font-weight: 500;
+    white-space: nowrap;
   }
   .btn {
     display: inline-flex;
@@ -63,105 +99,64 @@ h1, h2, h3 {
     justify-content: center;
     gap: 0.5rem;
     min-height: 2.75rem;
-    padding: 0.6rem 1.25rem;
-    border-radius: 999px;
-    border: 1px solid rgb(255 255 255 / 0.25);
-    font-weight: 600;
-    transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--fg);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
   }
   .btn:hover:not(:disabled) {
-    border-color: var(--color-glow);
-    transform: translateY(-1px);
+    background: var(--muted);
   }
   .btn:disabled {
-    opacity: 0.55;
+    opacity: 0.5;
     cursor: default;
   }
   .btn-primary {
-    background: var(--color-glow);
-    border-color: var(--color-glow);
-    color: var(--color-abyss);
-    box-shadow: 0 0 30px -6px rgb(103 232 249 / 0.6);
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-fg);
+    font-weight: 600;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary);
+    filter: brightness(0.92);
   }
   .choice {
     width: 100%;
-    padding: 0.75rem 1rem;
-    border-radius: 0.9rem;
-    border: 1px solid rgb(255 255 255 / 0.18);
-    background: rgb(255 255 255 / 0.03);
+    min-height: 2.75rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
     text-align: left;
-    transition: border-color 0.2s ease, background 0.2s ease;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
   }
   .choice:hover:not(:disabled) {
-    border-color: var(--color-glow);
-    background: rgb(103 232 249 / 0.08);
+    border-color: var(--primary);
+    background: var(--primary-soft);
   }
   .choice-right {
-    border: 2px solid var(--color-glow);
-    background: rgb(103 232 249 / 0.12);
+    border: 2px solid var(--primary);
+    background: var(--primary-soft);
     font-weight: 600;
   }
-  .text-gradient {
-    background: linear-gradient(100deg, #f7f3ec 10%, #67e8f9 60%, #f5c97a 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
   :focus-visible {
-    outline: 2px solid var(--color-glow);
-    outline-offset: 3px;
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
   }
 }
 
-/* Animated tunnel portal (hero and exhibit art). */
-.portal {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-.portal-ring {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 70%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 2px solid rgb(103 232 249 / 0.5);
-  box-shadow: 0 0 24px rgb(103 232 249 / 0.35), inset 0 0 24px rgb(103 232 249 / 0.2);
-  transform: translate(-50%, -50%) scale(0.15);
-  opacity: 0;
-}
 @media (prefers-reduced-motion: no-preference) {
-  .portal-ring {
-    animation: portal 6s linear infinite;
-  }
-  .float {
-    animation: float 6s ease-in-out infinite;
-  }
   .rise {
-    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: rise 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .portal-ring:nth-child(-n + 4) {
-    opacity: 0.5;
-  }
-  .portal-ring:nth-child(1) { transform: translate(-50%, -50%) scale(0.3); }
-  .portal-ring:nth-child(2) { transform: translate(-50%, -50%) scale(0.55); }
-  .portal-ring:nth-child(3) { transform: translate(-50%, -50%) scale(0.8); }
-  .portal-ring:nth-child(4) { transform: translate(-50%, -50%) scale(1.05); }
-}
-@keyframes portal {
-  0% { transform: translate(-50%, -50%) scale(0.15); opacity: 0; }
-  15% { opacity: 0.9; }
-  100% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; }
-}
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
 }
 @keyframes rise {
-  from { transform: translateY(14px); opacity: 0; }
+  from { transform: translateY(10px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
 

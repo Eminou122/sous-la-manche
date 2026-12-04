@@ -7,6 +7,7 @@ import { applyUpdate, registerServiceWorker, shouldShowUpdateBanner, watchForUpd
 import { useEngine, useT } from './engine'
 
 const ICONS: Record<ActualConnectivity, typeof Wifi> = { online: Wifi, degraded: WifiLow, offline: WifiOff, unknown: CircleHelp }
+const DOTS: Record<ActualConnectivity, string> = { online: 'bg-ok', degraded: 'bg-signal', offline: 'bg-sub', unknown: 'bg-line' }
 
 export function StatusBar() {
   const t = useT()
@@ -26,20 +27,21 @@ export function StatusBar() {
   const Icon = ICONS[actual]
   const scenario = snapshot.degradedOverlay && !snapshot.override ? t('scenario.remous') : t(`scenario.${snapshot.scenario}`)
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs opacity-90">
+    <div className="flex flex-wrap items-center gap-1.5 text-xs">
       {/* Truthful device connectivity, independent of the simulated crossing scenario. */}
-      <p role="status" data-testid="actual-connectivity" data-state={actual} className="flex items-center gap-1">
-        <Icon aria-hidden="true" size={16} /> {t(`actual.${actual}`)}
+      <p role="status" data-testid="actual-connectivity" data-state={actual} className="badge">
+        <span aria-hidden="true" className={`size-[7px] rounded-full ${DOTS[actual]}`} />
+        <Icon aria-hidden="true" size={14} className="text-sub" /> {t(`actual.${actual}`)}
       </p>
       {snapshot.session && (
-        <p data-testid="scenario" data-state={snapshot.scenario} data-degraded={snapshot.degradedOverlay}>
+        <p data-testid="scenario" data-state={snapshot.scenario} data-degraded={snapshot.degradedOverlay} className="badge text-sub">
           {t('scenario.label', { value: scenario })} {snapshot.override && t('scenario.override')}
         </p>
       )}
       {reg && shouldShowUpdateBanner(pathname, snapshot.active, updateWaiting) && (
-        <p data-testid="update-available">
+        <p data-testid="update-available" className="badge border-warm/40 bg-warm-soft">
           {t('update.available')}{' '}
-          <button type="button" className="ml-1 rounded-full bg-gold px-2 py-0.5 font-semibold text-abyss" onClick={() => applyUpdate(reg)}>
+          <button type="button" className="-mr-1.5 rounded-full bg-primary px-2 py-0.5 font-semibold text-primary-fg" onClick={() => applyUpdate(reg)}>
             {t('update.install')}
           </button>
         </p>

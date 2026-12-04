@@ -23,32 +23,34 @@ export function PreparePage() {
   }
 
   return (
-    <section className="mx-auto max-w-2xl">
-      <p className="eyebrow">01 · {t('nav.prepare')}</p>
-      <h1 className="mt-3 text-4xl font-bold">{t('prepare.title')}</h1>
-      <p className="mt-3 text-lg text-sand/85">{t('prepare.intro')}</p>
-      <div className="glass mt-8 flex flex-col items-start gap-5 p-6 sm:flex-row sm:items-center">
-        <img src={REPRESENTATIVE_IMAGE} alt="" width={64} height={64} className="rounded-xl bg-sand/90 p-2" />
-        <button type="button" onClick={verify} disabled={status === 'preparing'} className="btn btn-primary">
+    <section className="flex flex-col gap-3">
+      <div>
+        <p className="eyebrow">{t('nav.prepare')}</p>
+        <h1 className="mt-0.5 text-[28px] font-semibold leading-tight">{t('prepare.title')}</h1>
+        <p className="mt-1 text-[15px] text-sub">{t('prepare.intro')}</p>
+      </div>
+      <div className="card flex items-center gap-3 p-3">
+        <img src={REPRESENTATIVE_IMAGE} alt="" width={56} height={56} className="size-14 shrink-0 rounded-[10px] bg-muted p-1.5" />
+        <button type="button" onClick={verify} disabled={status === 'preparing'} className="btn btn-primary flex-1">
           {t('prepare.verify')}
         </button>
       </div>
-      <div role="status" aria-live="polite" data-testid="readiness" data-state={status} className="mt-6">
-        {status === 'preparing' && <p className="animate-pulse">{t('prepare.checking')}</p>}
+      <div role="status" aria-live="polite" data-testid="readiness" data-state={status}>
+        {status === 'preparing' && <p className="animate-pulse text-sub">{t('prepare.checking')}</p>}
         {report?.ok && (
-          <div className="glass flex items-start gap-3 border-glow/40 p-5">
-            <CheckCircle2 aria-hidden="true" className="mt-0.5 shrink-0 text-glow" />
+          <div className="flex items-start gap-2.5 rounded-xl bg-primary-soft p-3 text-[15px]">
+            <CheckCircle2 aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-primary" />
             <p>{t('prepare.ready', { count: report.resourceCount, version: report.version })}</p>
           </div>
         )}
         {report && !report.ok && (
-          <div className="glass flex items-start gap-3 border-gold/50 p-5">
-            <ShieldAlert aria-hidden="true" className="mt-0.5 shrink-0 text-gold" />
+          <div className="flex items-start gap-2.5 rounded-xl bg-warm-soft p-3 text-[15px]">
+            <ShieldAlert aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-warm" />
             <p>{t('prepare.notReady', { reason: describeFailure(report.failure, t) })}</p>
           </div>
         )}
       </div>
-      {report?.ok && !active && <button type="button" onClick={start} className="btn btn-primary mt-6">{t('prepare.next')}</button>}
+      {report?.ok && !active && <button type="button" onClick={start} className="btn btn-primary w-full">{t('prepare.next')}</button>}
     </section>
   )
 }
