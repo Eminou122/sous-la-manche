@@ -26,6 +26,19 @@ SOUS LA MANCHE prolonge son idée : un **musée embarqué** consacré à une gra
 
 Chaque événement s'annonce par une carte illustrée avec un titre et une phrase simple. Les horaires sont des choix de scénario, pas des horaires officiels Getlink.
 
+## Conformité au défi
+
+| Élément attendu | Dans l'application |
+|---|---|
+| Fonctionnement hors connexion ou très dégradé | Service worker : toute l'application (musée, chasse, traversée) se recharge et fonctionne sans réseau. Testé avec de vrais rechargements hors ligne. |
+| Maintien des fonctionnalités essentielles | Rien ne dépend du réseau : progression, musée, jeux et souvenir sont gardés sur l'appareil. |
+| Réaction à plusieurs événements de la traversée | Les 5 événements du sujet (tableau ci-dessus), déclenchés par l'horloge de la traversée ou depuis `/jury`. |
+| Messages clairs, compréhension immédiate | Une carte illustrée par événement (titre + une phrase), deux indicateurs séparés « connexion réelle » / « réseau simulé », bandeau de connexion dégradée. |
+| Intégration cohérente avec le sujet principal | Un musée embarqué dans l'esprit de CHRONOS 2046, avec un lien « Retour à CHRONOS 2046 ». |
+| Usage familial et bilingue | Chasse au trésor à plusieurs joueurs, quiz étoilés, interface entière en français et en anglais. |
+
+L'activité « Pause en famille » couvre les quatre formes citées par le sujet : quiz (une question par salle), mini-jeux (frise, carte, lettres mêlées), chasse au trésor et défi bilingue (le mot secret est CRAIE en français, CHALK en anglais).
+
 ## Ce qu'on peut faire
 
 - **Préparer le mode hors ligne** (`/prepare`) : l'application vérifie réellement que tous ses fichiers sont enregistrés avant d'annoncer « Prêt hors ligne ».
@@ -58,7 +71,7 @@ Lien d'évitement, une seule navigation principale, annonces pour lecteurs d'éc
 
 React 19, TypeScript, Vite 7, Tailwind CSS 4, React Router. Aucun backend : tout fonctionne dans le navigateur. Hébergement Vercel.
 
-Tests : 112 tests unitaires (Vitest) et 30 tests de bout en bout (Playwright, Chromium), dont de vrais rechargements hors ligne et des contrôles d'accessibilité.
+Tests : 117 tests unitaires (Vitest) et 30 tests de bout en bout (Playwright, Chromium), dont de vrais rechargements hors ligne et des contrôles d'accessibilité.
 
 ## Développement
 
