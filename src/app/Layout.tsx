@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { Landmark, Search, TrainFront } from 'lucide-react'
 import { StatusBar } from './StatusBar'
 import { CrossingRuntime } from './CrossingRuntime'
@@ -54,6 +54,8 @@ export function Layout() {
       <main id="contenu" className={`mx-auto px-4 pt-4 pb-28 ${wide ? 'max-w-6xl' : 'max-w-2xl'}`}>
         <Outlet />
       </main>
+      {/* New pages open at the top; Back returns to where the reader was. */}
+      <ScrollRestoration />
       <nav aria-label={t('nav.label')} className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
         <ul className="mx-auto grid max-w-2xl grid-cols-3 gap-1 px-2 py-1.5">
           {NAV.map(({ to, label, icon: Icon }) => (
