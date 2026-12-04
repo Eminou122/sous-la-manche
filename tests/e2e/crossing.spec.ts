@@ -13,7 +13,7 @@ test('British control switches to English with a 10 s undo; the undo survives re
   await page.getByRole('button', { name: 'Commencer la traversée' }).click()
   await expect(h1(page, 'Crossing')).toBeVisible()
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-  await expect(page.getByTestId('notices')).toContainText('British border control')
+  await expect(page.getByTestId('notices')).toContainText('The interface is now in English')
   await expectNoAxeViolations(page)
 
   await page.getByRole('button', { name: 'Undo: keep French' }).click()

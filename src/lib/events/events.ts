@@ -19,6 +19,12 @@ export const EVENTS: readonly { id: EventId; atMs: number }[] = [
 ]
 export const EVENT_IDS = EVENTS.map((e) => e.id)
 
+/** Where the hero train is drawn (0 to 1): the clock, or the latest event already reached when the jury jumps ahead. */
+export function journeyProgress(events: EventLog, elapsedMs: number): number {
+  const reached = Math.max(elapsedMs, ...EVENTS.filter(({ id }) => events[id]).map(({ atMs }) => atMs))
+  return Math.min(1, reached / CROSSING_DURATION_MS)
+}
+
 /** An event found more than this late is treated as catch-up: state updated, no effects replayed. */
 export const CATCH_UP_GRACE_MS = 5_000
 
