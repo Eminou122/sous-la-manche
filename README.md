@@ -42,7 +42,7 @@ L'activité « Pause en famille » couvre les quatre formes citées par le sujet
 ## Ce qu'on peut faire
 
 - **Préparer le mode hors ligne** (`/prepare`) : l'application vérifie réellement que tous ses fichiers sont enregistrés avant d'annoncer « Prêt hors ligne ».
-- **Suivre la traversée** (`/crossing`) : chronomètre, progression, prochaine étape et frise des événements. Le train dessiné avance avec la traversée, et rejoint aussitôt le dernier événement déclenché depuis `/jury`.
+- **Suivre la traversée** (`/crossing`) : chronomètre, progression, prochaine étape et frise des événements.
 - **Visiter le musée embarqué** (`/crossing/museum`) : 6 salles sur l'histoire du tunnel, chacune avec un « Le saviez-vous ? » et un quiz. Juste du premier coup = 1 étoile.
 - **Jouer à la chasse au trésor** (`/crossing/hunt`) : 5 défis sur la carte du tunnel, chacun révèle une lettre du mot secret (la frise se remplit case par case, du plus ancien au plus récent). Points par joueur, indice contre 1 point, tableau des scores à la fin.
 - **Arriver** (`/arrival`) : un ticket souvenir avec les salles visitées, les bonnes réponses et le mot trouvé.
@@ -53,7 +53,7 @@ L'activité « Pause en famille » couvre les quatre formes citées par le sujet
 1. Ouvrir https://sous-la-manche.vercel.app/prepare et cliquer « Vérifier la disponibilité hors ligne ».
 2. Ouvrir https://sous-la-manche.vercel.app/jury et cliquer « Démarrer une traversée ».
 3. Ouvrir la vue passager dans un autre onglet (bouton « Ouvrir la vue passager »).
-4. Depuis le panneau jury, déclencher les événements dans n'importe quel ordre, ou passer l'horloge en ×60 : la vue passager réagit en direct (une seule carte d'annonce à la fois : la plus récente).
+4. Depuis le panneau jury, déclencher les événements dans n'importe quel ordre, ou passer l'horloge en ×60 : la vue passager réagit en direct.
 5. Pour tester le vrai hors ligne : couper le réseau (mode avion ou outils de développement), recharger la page et naviguer. Tout continue de fonctionner.
 
 ## Hors ligne et connexion dégradée
@@ -72,7 +72,7 @@ Lien d'évitement, une seule navigation principale, annonces pour lecteurs d'éc
 
 React 19, TypeScript, Vite 7, Tailwind CSS 4, React Router. Polices Geist et Geist Mono hébergées avec l'application (licence OFL) et enregistrées pour le hors ligne. Aucun backend : tout fonctionne dans le navigateur. Hébergement Vercel.
 
-Tests : 120 tests unitaires (Vitest) et 30 tests de bout en bout (Playwright, Chromium), dont de vrais rechargements hors ligne et des contrôles d'accessibilité.
+Tests : 117 tests unitaires (Vitest) et 30 tests de bout en bout (Playwright, Chromium), dont de vrais rechargements hors ligne et des contrôles d'accessibilité.
 
 ## Équipe Ashnan Devs
 
