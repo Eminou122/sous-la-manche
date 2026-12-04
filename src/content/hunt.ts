@@ -45,7 +45,7 @@ export const CLUES: readonly Challenge[] = [
   },
   {
     kind: 'order',
-    prompt: { fr: 'Remettez l’histoire du tunnel dans l’ordre.', en: 'Put the tunnel’s story in order.' },
+    prompt: { fr: 'Remettez l’histoire du tunnel dans l’ordre : touchez du plus ancien au plus récent.', en: 'Put the tunnel’s story in order: tap from oldest to newest.' },
     items: [
       { label: { fr: 'Inauguration par la reine et le président', en: 'Opening by the Queen and the President' }, year: 1994 },
       { label: { fr: 'Premier projet, avec des chevaux', en: 'First project, with horses' }, year: 1802 },

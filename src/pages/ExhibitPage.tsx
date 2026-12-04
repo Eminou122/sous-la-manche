@@ -80,12 +80,7 @@ export function ExhibitPage() {
       </aside>
 
       <section className="card flex flex-col gap-3 p-4" data-testid="quiz" data-solved={solved}>
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-sm font-semibold text-primary">{t('exhibit.quiz')}</h2>
-          <span className="flex items-center gap-1.5 text-xs font-medium text-sub">
-            <Star aria-hidden="true" size={13} className="fill-current text-warm" /> {t('exhibit.starRule')}
-          </span>
-        </div>
+        <h2 className="text-sm font-semibold text-primary">{t('exhibit.quiz')}</h2>
         <p className="text-[19px] font-semibold leading-snug tracking-tight">{pick(exhibit.quiz.question, language)}</p>
         <div className="flex flex-col gap-2.5">
           {exhibit.quiz.choices.map((choice, i) => {
@@ -117,7 +112,6 @@ export function ExhibitPage() {
             </div>
           )}
         </div>
-        <p className="text-xs text-sub">{t('exhibit.starsLabel', { n: progress.stars.length })}</p>
       </section>
 
       <nav aria-label={t('museum.title')} className="grid grid-cols-2 gap-2">
