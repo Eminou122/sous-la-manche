@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router'
 import { engine, useEngine, useT } from '../app/engine'
 import { Art } from '../app/Art'
+import { ChronosLink } from '../app/ChronosLink'
 import { formatClock } from '../lib/crossing/session'
 import { huntComplete, quizScore } from '../lib/museum/progress'
 import { TREASURE } from '../content/hunt'
@@ -62,6 +63,7 @@ export function ArrivalPage() {
           <button type="button" onClick={again} className="btn btn-primary w-full">{t('arrival.again')}</button>
         </>
       )}
+      <ChronosLink />
     </section>
   )
 }

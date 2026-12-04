@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router'
 import { WifiOff } from 'lucide-react'
 import { engine, useEngine, useT } from '../app/engine'
 import { Art } from '../app/Art'
+import { ChronosLink } from '../app/ChronosLink'
 import type { ArtName } from '../app/artwork'
 import type { MessageKey } from '../lib/localization/messages'
 
@@ -50,6 +51,7 @@ export function HomePage() {
           </li>
         ))}
       </ul>
+      <ChronosLink />
     </div>
   )
 }

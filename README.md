@@ -1,20 +1,78 @@
-# sous-la-manche
-An interactive, offline-first Channel Tunnel journey experience for Nuit de l'Info 2026 — Getlink Eurotunnel challenge.
+# SOUS LA MANCHE
 
-## Development
+**Nuit de l'Info 2026 · Défi Getlink Eurotunnel « Mission sous la Manche »**
 
-Requires Node.js 22 or later.
+🔗 **Application : https://sous-la-manche.vercel.app**
+🎛️ **Démonstration jury : https://sous-la-manche.vercel.app/jury**
 
-| Command | Purpose |
+SOUS LA MANCHE est le mode « Traversée sous la Manche » de notre équipe : une application qui accompagne les familles pendant les 35 minutes du Shuttle Folkestone → Coquelles, et qui reste utile, claire et agréable quand le réseau se dégrade puis disparaît dans le tunnel.
+
+## Lien avec notre projet principal
+
+Notre projet pour le sujet national 2026 est **CHRONOS 2046, le musée de demain** : https://chronos-eroom.web.app
+
+SOUS LA MANCHE prolonge son idée : un **musée embarqué** consacré à une grande aventure humaine, le tunnel sous la Manche, à visiter pendant la traversée, même sans réseau. Les deux projets sont développés et déployés séparément, ce que les organisateurs ont confirmé comme acceptable. Un lien « Retour à CHRONOS 2046 » figure sur l'accueil et sur la page d'arrivée de l'application.
+
+## Les cinq événements du défi
+
+| Moment | Événement | Ce que fait l'application |
+|---|---|---|
+| 00:00 | 🇬🇧 Contrôle britannique | L'interface passe en anglais. Un bouton « Undo: keep French » reste disponible 10 secondes. |
+| 07:00 | 🌑 Passage dans le tunnel | Le réseau simulé est coupé et toute l'interface passe en mode sombre (ambre et anthracite). |
+| 10:00 | 🌊 Remous sous la Manche | L'écran tremble légèrement (pas si le système demande moins d'animations) et un bandeau signale la connexion dégradée. |
+| 17:00 | 🎲 Pause en famille | La chasse au trésor s'ouvre : 5 énigmes hors ligne dont les réponses se cachent dans le musée. |
+| 27:00 | 🇫🇷 Retour côté français | Retour au français, au réseau et au mode clair. |
+| 35:00 | Arrivée | Page d'arrivée avec un souvenir de traversée. |
+
+Chaque événement s'annonce par une carte illustrée avec un titre et une phrase simple. Les horaires sont des choix de scénario, pas des horaires officiels Getlink.
+
+## Ce qu'on peut faire
+
+- **Préparer le mode hors ligne** (`/prepare`) : l'application vérifie réellement que tous ses fichiers sont enregistrés avant d'annoncer « Prêt hors ligne ».
+- **Suivre la traversée** (`/crossing`) : chronomètre, progression, prochaine étape et frise des événements.
+- **Visiter le musée embarqué** (`/crossing/museum`) : 6 salles sur l'histoire du tunnel, chacune avec un « Le saviez-vous ? » et un quiz.
+- **Jouer à la chasse au trésor** (`/crossing/hunt`) : 5 énigmes qui révèlent le mot secret.
+- **Arriver** (`/arrival`) : un ticket souvenir avec les salles visitées, les bonnes réponses et le mot trouvé.
+- **Tout en français et en anglais**, avec le choix de langue conservé.
+
+## Démonstration en 2 minutes
+
+1. Ouvrir https://sous-la-manche.vercel.app/prepare et cliquer « Vérifier la disponibilité hors ligne ».
+2. Ouvrir https://sous-la-manche.vercel.app/jury et cliquer « Démarrer une traversée ».
+3. Ouvrir la vue passager dans un autre onglet (bouton « Ouvrir la vue passager »).
+4. Depuis le panneau jury, déclencher les événements dans n'importe quel ordre, ou passer l'horloge en ×60 : la vue passager réagit en direct.
+5. Pour tester le vrai hors ligne : couper le réseau (mode avion ou outils de développement), recharger la page et naviguer. Tout continue de fonctionner.
+
+## Hors ligne et connexion dégradée
+
+- Un service worker enregistre toute l'application à l'installation. La liste des fichiers et le numéro de version sont générés à chaque build.
+- Rechargement et navigation fonctionnent sans réseau. La progression (traversée, musée, chasse) est conservée sur l'appareil, sans compte ni serveur.
+- Deux indicateurs distincts : la **connexion réelle** de l'appareil, mesurée par une petite requête jamais servie depuis le cache, et le **réseau simulé** de la traversée.
+- Une nouvelle version n'est installée que sur demande, jamais pendant une traversée.
+
+## Accessibilité
+
+Lien d'évitement, une seule navigation principale, annonces pour lecteurs d'écran, focus visible, animations coupées si le système le demande, thème contrasté automatique, aucune violation axe-core sur les pages testées.
+
+## Technique
+
+React 19, TypeScript, Vite 7, Tailwind CSS 4, React Router. Aucun backend : tout fonctionne dans le navigateur. Hébergement Vercel.
+
+Tests : 112 tests unitaires (Vitest) et 30 tests de bout en bout (Playwright, Chromium), dont de vrais rechargements hors ligne et des contrôles d'accessibilité.
+
+## Développement
+
+Node.js 22 ou plus récent.
+
+| Commande | Rôle |
 |---|---|
-| `npm install` | Install dependencies |
-| `npm run dev` | Development server (no service worker in dev) |
-| `npm run build` | Typecheck, Vite build, then inject the precache list into `dist/sw.js` |
-| `npm run serve` | Serve `dist/` locally with the same rules as `vercel.json` (port 4173) |
-| `npm test` | Unit tests (Vitest) |
-| `npm run test:e2e` | End-to-end tests (Playwright, Chromium), including real offline reloads |
+| `npm install` | Installer les dépendances |
+| `npm run dev` | Serveur de développement (sans service worker) |
+| `npm run build` | Vérification TypeScript, build Vite, puis injection de la liste de fichiers dans `dist/sw.js` |
+| `npm run serve` | Servir `dist/` localement avec les mêmes règles que `vercel.json` (port 4173) |
+| `npm test` | Tests unitaires (Vitest) |
+| `npm run test:e2e` | Tests de bout en bout (Playwright, Chromium) |
 
-Run the end-to-end suite against a deployed preview with `BASE_URL=https://<preview-url> npm run test:e2e`; tests that need the local server are skipped.
+Pour lancer les tests de bout en bout sur un déploiement : `BASE_URL=https://<url> npm run test:e2e` (les tests qui exigent le serveur local sont ignorés).
 
-Offline design and Milestone 0 verification status: [docs/MILESTONE-0.md](docs/MILESTONE-0.md).
-Crossing engine, events, language, jury panel (Milestone 1): [docs/MILESTONE-1.md](docs/MILESTONE-1.md).
+Notes de conception : [docs/MILESTONE-0.md](docs/MILESTONE-0.md) (hors ligne) et [docs/MILESTONE-1.md](docs/MILESTONE-1.md) (moteur de traversée, événements, langue, panneau jury).
