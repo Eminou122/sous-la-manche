@@ -45,16 +45,17 @@
   }
 }
 
-/* Tunnel: the lights go down while the shuttle is under the sea. */
+/* Tunnel: the lights go down while the shuttle is under the sea.
+   Built from the Jour palette: navy ground, cream text, a brighter Jour blue, darkened illustration hues. */
 :root:has([data-atmosphere="tunnel"]) {
   color-scheme: dark;
-  --bg: #0e0f12; --card: #16181c; --border: #26292f; --muted: #1d2025; --fg: #f4f2ee; --sub: #a3a7af;
-  --primary: #f5b544; --primary-fg: #241500; --primary-soft: rgb(245 181 68 / 0.12);
-  --warm: #e8c07a; --warm-soft: rgb(232 192 122 / 0.1); --signal: #f59e0b;
-  --il-sky-top: #0e0f12; --il-sky-bot: #1a1d23; --il-sun: #e7e2d6; --il-cloud: #23272e; --il-sea: #1b2a33; --il-sea-deep: #121d24;
-  --il-foam: #3e5664; --il-cliff: #c9c6bf; --il-cliff-shade: #8d8a84; --il-grass: #3b4a3a; --il-land: #4a4740;
-  --il-chalk1: #1a1c20; --il-chalk2: #16181b; --il-chalk3: #121316; --il-strata: #2c2f35; --il-tunnel: #050506; --il-ring: #2a2d33;
-  --il-train: #e7e5e0; --il-train-stripe: #f5b544; --il-window: #f5b544; --il-ship: #8d9199; --il-x: #f87171;
+  --bg: #0b1424; --card: #111d31; --border: #22314a; --muted: #18263d; --fg: #f6f4ef; --sub: #a9b4c6;
+  --primary: #7da2ff; --primary-fg: #0b1424; --primary-soft: rgb(125 162 255 / 0.14);
+  --warm: #f2c46d; --warm-soft: rgb(242 183 5 / 0.12); --signal: #f2b705;
+  --il-sky-top: #1b2d45; --il-sky-bot: #14233a; --il-sun: #f2b705; --il-cloud: #2a3b55; --il-sea: #2b5f82; --il-sea-deep: #1e4561;
+  --il-foam: #9cc3da; --il-cliff: #e8e4da; --il-cliff-shade: #5b6b82; --il-grass: #5e8043; --il-land: #8c7a5b;
+  --il-chalk1: #3b3529; --il-chalk2: #332e24; --il-chalk3: #2b271f; --il-strata: #5c5240; --il-tunnel: #060c17; --il-ring: #263241;
+  --il-train: #f8fafc; --il-train-stripe: #7da2ff; --il-window: #93c5fd; --il-ship: #c9d3e0; --il-x: #f87171;
 }
 
 html {

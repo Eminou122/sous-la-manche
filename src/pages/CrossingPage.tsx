@@ -35,7 +35,7 @@ export function CrossingPage() {
       ) : (
         <>
           <div className="card overflow-hidden">
-            <Art name="hero" className="w-full" />
+            <Art name="hero" className="w-full" progress={elapsedMs / CROSSING_DURATION_MS} />
             <div className="p-3.5">
               <dl className="grid grid-cols-2 gap-3">
                 <div>
