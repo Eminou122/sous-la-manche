@@ -26,12 +26,12 @@ test('after preparation: offline reload and offline navigation work', async ({ p
   await expect(page.getByTestId('actual-connectivity')).toHaveAttribute('data-state', 'offline')
 
   // Client-side navigation.
-  for (const [link, heading] of [['Traversée', 'Traversée'], ['Musée', 'Musée embarqué'], ['Chasse au trésor', 'Chasse au trésor'], ['Arrivée', 'Arrivée']]) {
+  for (const [link, heading] of [['Traversée', 'Traversée'], ['Musée', 'Musée embarqué'], ['Chasse au trésor', 'Chasse au trésor']]) {
     await page.getByRole('navigation').getByRole('link', { name: link, exact: true }).click()
     await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible()
   }
   // Full document loads, answered by the service worker's app shell.
-  for (const [path, heading] of [['/jury', 'Démonstration jury'], ['/crossing/museum/le-reve', 'Deux siècles de rêves'], ['/', 'Sous la Manche']]) {
+  for (const [path, heading] of [['/jury', 'Démonstration jury'], ['/crossing/museum/le-reve', 'Deux siècles de rêves'], ['/arrival', 'Arrivée'], ['/', 'Sous la Manche']]) {
     await page.goto(path)
     await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible()
   }
