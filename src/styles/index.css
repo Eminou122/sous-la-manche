@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0b1f3a;
+  --color-abyss: #050b16;
+  --color-sand: #f7f3ec;
+  --color-cyan: #0e7c86;
+  --color-glow: #67e8f9;
+  --color-gold: #f5c97a;
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+html {
+  background: var(--color-abyss);
+  color-scheme: dark;
+}
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+/* Two atmospheres: the open-air journey, and the tunnel's cyan lights. */
+[data-atmosphere] {
+  transition: background 1.2s ease;
+}
+[data-atmosphere="normal"] {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgb(14 124 134 / 0.35), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgb(245 201 122 / 0.12), transparent 60%),
+    linear-gradient(180deg, #0b1f3a 0%, #071326 55%, #050b16 100%);
+}
+[data-atmosphere="tunnel"] {
+  background:
+    radial-gradient(800px 400px at 50% 0%, rgb(103 232 249 / 0.16), transparent 70%),
+    repeating-linear-gradient(90deg, transparent 0 180px, rgb(103 232 249 / 0.05) 180px 182px),
+    linear-gradient(180deg, #03070d 0%, #050b16 100%);
+}
+
+@layer components {
+  .glass {
+    background: rgb(255 255 255 / 0.04);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: 1.25rem;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 60px -30px rgb(0 0 0 / 0.8);
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-glow);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.6rem 1.25rem;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    font-weight: 600;
+    transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  .btn:hover:not(:disabled) {
+    border-color: var(--color-glow);
+    transform: translateY(-1px);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  .btn-primary {
+    background: var(--color-glow);
+    border-color: var(--color-glow);
+    color: var(--color-abyss);
+    box-shadow: 0 0 30px -6px rgb(103 232 249 / 0.6);
+  }
+  .choice {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.9rem;
+    border: 1px solid rgb(255 255 255 / 0.18);
+    background: rgb(255 255 255 / 0.03);
+    text-align: left;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .choice:hover:not(:disabled) {
+    border-color: var(--color-glow);
+    background: rgb(103 232 249 / 0.08);
+  }
+  .choice-right {
+    border: 2px solid var(--color-glow);
+    background: rgb(103 232 249 / 0.12);
+    font-weight: 600;
+  }
+  .text-gradient {
+    background: linear-gradient(100deg, #f7f3ec 10%, #67e8f9 60%, #f5c97a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-glow);
+    outline-offset: 3px;
+  }
+}
+
+/* Animated tunnel portal (hero and exhibit art). */
+.portal {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.portal-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid rgb(103 232 249 / 0.5);
+  box-shadow: 0 0 24px rgb(103 232 249 / 0.35), inset 0 0 24px rgb(103 232 249 / 0.2);
+  transform: translate(-50%, -50%) scale(0.15);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portal-ring {
+    animation: portal 6s linear infinite;
+  }
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .rise {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal-ring:nth-child(-n + 4) {
+    opacity: 0.5;
+  }
+  .portal-ring:nth-child(1) { transform: translate(-50%, -50%) scale(0.3); }
+  .portal-ring:nth-child(2) { transform: translate(-50%, -50%) scale(0.55); }
+  .portal-ring:nth-child(3) { transform: translate(-50%, -50%) scale(0.8); }
+  .portal-ring:nth-child(4) { transform: translate(-50%, -50%) scale(1.05); }
+}
+@keyframes portal {
+  0% { transform: translate(-50%, -50%) scale(0.15); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes rise {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Remous: brief, gentle, and absent for visitors who ask for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .slm-shake body {
+    animation: slm-shake 450ms ease-in-out;
+  }
+}
+@keyframes slm-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
