@@ -18,7 +18,7 @@ SOUS LA MANCHE prolonge son idée : un **musée embarqué** consacré à une gra
 | Moment | Événement | Ce que fait l'application |
 |---|---|---|
 | 00:00 | 🇬🇧 Contrôle britannique | L'interface passe en anglais. Un bouton « Undo: keep French » reste disponible 10 secondes. |
-| 07:00 | 🌑 Passage dans le tunnel | Le réseau simulé est coupé et toute l'interface passe en mode sombre (ambre et anthracite). |
+| 07:00 | 🌑 Passage dans le tunnel | Le réseau simulé est coupé et toute l'interface passe en mode sombre (bleu nuit, aux couleurs du mode clair). |
 | 10:00 | 🌊 Remous sous la Manche | L'écran tremble légèrement (pas si le système demande moins d'animations) et un bandeau signale la connexion dégradée. |
 | 17:00 | 🎲 Pause en famille | La chasse au trésor s'ouvre : 5 énigmes hors ligne dont les réponses se cachent dans le musée. |
 | 27:00 | 🇫🇷 Retour côté français | Retour au français, au réseau et au mode clair. |

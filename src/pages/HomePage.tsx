@@ -3,6 +3,7 @@ import { WifiOff } from 'lucide-react'
 import { engine, useEngine, useT } from '../app/engine'
 import { Art } from '../app/Art'
 import { ChronosLink } from '../app/ChronosLink'
+import { CROSSING_DURATION_MS } from '../lib/crossing/session'
 import type { ArtName } from '../app/artwork'
 import type { MessageKey } from '../lib/localization/messages'
 
@@ -14,7 +15,7 @@ const FEATURES: { art?: ArtName; title: MessageKey; body: MessageKey }[] = [
 
 export function HomePage() {
   const t = useT()
-  const { active } = useEngine()
+  const { active, elapsedMs } = useEngine()
   const navigate = useNavigate()
   const start = () => {
     engine.startCrossing()
@@ -28,7 +29,7 @@ export function HomePage() {
         <p className="mt-1 text-[15px] text-sub">{t('home.tagline')}</p>
       </div>
       <section className="card rise overflow-hidden">
-        <Art name="hero" className="w-full" />
+        <Art name="hero" className="w-full" progress={active ? elapsedMs / CROSSING_DURATION_MS : undefined} />
         <div className="flex flex-col gap-2 p-3 sm:flex-row">
           {active ? (
             <Link to="/crossing" className="btn btn-primary flex-1">{t('home.resume')}</Link>
