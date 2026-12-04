@@ -44,6 +44,9 @@ test('jury triggers events in any order; the latest transition sets scenario and
   await expect(page.getByTestId('jury-scenario')).toHaveAttribute('data-state', 'connected')
   await page.getByRole('button', { name: 'Déclencher : Passage dans le tunnel' }).click()
   await expect(page.getByTestId('jury-scenario')).toHaveAttribute('data-state', 'offline')
+  // Events in quick succession: only the newest card stays on screen.
+  await expect(page.getByTestId('notices').locator('[data-event]')).toHaveCount(1)
+  await expect(page.getByTestId('notices').locator('[data-event]')).toHaveAttribute('data-event', 'tunnel')
   await expect(page.locator('[data-atmosphere]')).toHaveAttribute('data-atmosphere', 'tunnel')
   await expect(page.getByRole('button', { name: 'Déclencher : Passage dans le tunnel' })).toBeDisabled() // once only
   await expectNoAxeViolations(page)
