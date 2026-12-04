@@ -5,8 +5,8 @@ export function NotFoundPage() {
   const t = useT()
   return (
     <section>
-      <h1 className="text-2xl font-bold">{t('notFound.title')}</h1>
-      <p className="mt-2"><Link to="/" className="underline">{t('notFound.back')}</Link></p>
+      <h1 className="text-[24px] font-semibold">{t('notFound.title')}</h1>
+      <p className="mt-2"><Link to="/" className="text-primary underline">{t('notFound.back')}</Link></p>
     </section>
   )
 }

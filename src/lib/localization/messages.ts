@@ -29,6 +29,11 @@ const fr = {
 
   'clock.warning': 'L’horloge de l’appareil a reculé. Le temps de traversée est figé jusqu’à ce qu’elle rattrape l’heure précédente.',
   'notices.label': 'Annonces de la traversée',
+  'notice.dismiss': 'Compris',
+  'arrival.stat.rooms': 'Salles',
+  'arrival.stat.quiz': 'Bonnes réponses',
+  'arrival.stat.hunt': 'Énigmes',
+  'arrival.from': 'Départ',
   'undo.fr': 'Annuler : garder le français',
   'undo.en': 'Annuler : garder l’anglais',
 
@@ -203,6 +208,11 @@ const en: Record<MessageKey, string> = {
 
   'clock.warning': 'The device clock moved backwards. Crossing time is frozen until it catches up with the previous time.',
   'notices.label': 'Crossing announcements',
+  'notice.dismiss': 'Got it',
+  'arrival.stat.rooms': 'Rooms',
+  'arrival.stat.quiz': 'Right answers',
+  'arrival.stat.hunt': 'Riddles',
+  'arrival.from': 'Departure',
   'undo.fr': 'Undo: keep French',
   'undo.en': 'Undo: keep English',
 

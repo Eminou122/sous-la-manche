@@ -1,7 +1,8 @@
 import { Link } from 'react-router'
 import { Check, Clock, Sparkles, WifiOff } from 'lucide-react'
 import { useEngine, useT } from '../app/engine'
-import { ExhibitArt } from '../app/ExhibitIcon'
+import { Art } from '../app/Art'
+import { ExhibitIcon } from '../app/ExhibitIcon'
 import { EXHIBITS } from '../content/exhibits'
 import { pick } from '../content/localized'
 import { formatClock } from '../lib/crossing/session'
@@ -9,41 +10,52 @@ import { formatClock } from '../lib/crossing/session'
 export function MuseumPage() {
   const t = useT()
   const { language, progress, active, remainingMs, base, huntOpen } = useEngine()
+  const visitedCount = progress.visited.length
   return (
-    <section>
-      <p className="eyebrow">02 · {t('nav.museum')}</p>
-      <h1 className="mt-3 text-4xl font-bold">{t('museum.title')}</h1>
-      <p className="mt-3 max-w-2xl text-lg text-sand/85">{t('museum.intro')}</p>
-      <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm">
-        <p data-testid="museum-progress">{t('museum.progress', { n: progress.visited.length })}</p>
-        {active && <p className="flex items-center gap-1"><Clock aria-hidden="true" size={14} /> {t('museum.remaining', { time: formatClock(remainingMs) })}</p>}
+    <section className="flex flex-col gap-3">
+      <div>
+        <p className="eyebrow">{t('nav.museum')}</p>
+        <h1 className="mt-0.5 text-[28px] font-semibold leading-tight">{t('museum.title')}</h1>
       </div>
+      <div className="card flex items-center gap-3 p-3">
+        <Art name="museum" className="w-[84px] shrink-0 overflow-hidden rounded-xl" />
+        <div className="min-w-0 flex-1">
+          <p className="text-sm text-sub">{t('museum.intro')}</p>
+          <p data-testid="museum-progress" className="mt-1.5 text-sm font-medium">{t('museum.progress', { n: visitedCount })}</p>
+          <div className="mt-1.5 h-1.5 rounded-full bg-muted" aria-hidden="true">
+            <div className="h-full rounded-full bg-primary" style={{ width: `${(visitedCount / EXHIBITS.length) * 100}%` }} />
+          </div>
+        </div>
+      </div>
+      {active && (
+        <div className="flex flex-wrap gap-1.5">
+          <p className="badge text-sub"><Clock aria-hidden="true" size={13} /> {t('museum.remaining', { time: formatClock(remainingMs) })}</p>
+        </div>
+      )}
       {active && base === 'offline' && (
-        <p data-testid="museum-offline" className="glass mt-4 flex items-center gap-2 border-glow/40 p-4">
-          <WifiOff aria-hidden="true" size={18} /> {t('museum.offline')}
+        <p data-testid="museum-offline" className="flex items-center gap-2 rounded-xl bg-primary-soft p-3 text-sm">
+          <WifiOff aria-hidden="true" size={16} className="shrink-0 text-primary" /> {t('museum.offline')}
         </p>
       )}
       {active && huntOpen && (
-        <p className="mt-3">
-          <Link to="/crossing/hunt" className="inline-flex items-center gap-2 font-semibold underline">
-            <Sparkles aria-hidden="true" size={18} /> {t('museum.huntTeaser')}
-          </Link>
-        </p>
+        <Link to="/crossing/hunt" className="flex items-center gap-2 rounded-xl bg-warm-soft p-3 text-sm font-semibold text-warm">
+          <Sparkles aria-hidden="true" size={16} className="shrink-0" /> {t('museum.huntTeaser')}
+        </Link>
       )}
-      <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ol className="grid grid-cols-2 gap-2">
         {EXHIBITS.map((exhibit, i) => {
           const visited = progress.visited.includes(exhibit.id)
           return (
             <li key={exhibit.id}>
               <Link to={`/crossing/museum/${exhibit.id}`} data-exhibit={exhibit.id} data-visited={visited}
-                className="glass group flex h-full flex-col overflow-hidden p-0 transition hover:-translate-y-1 hover:border-glow/60">
-                <ExhibitArt name={exhibit.icon} className="aspect-[16/9] rounded-none" />
-                <span className="flex flex-1 flex-col p-5">
-                  <span className="eyebrow">{t('museum.room', { n: i + 1 })} · {t('museum.minutes', { n: exhibit.minutes })}</span>
-                  <span className="mt-1 text-xl font-semibold">{pick(exhibit.title, language)}</span>
-                  <span className="mt-1 text-sm text-sand/80">{pick(exhibit.tagline, language)}</span>
-                  {visited && <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-glow"><Check aria-hidden="true" size={14} /> {t('museum.visited')}</span>}
+                className="card flex h-full flex-col gap-1.5 p-3 transition hover:border-primary">
+                <span className="flex items-center justify-between">
+                  <ExhibitIcon name={exhibit.icon} />
+                  {visited && <span className="flex size-5 items-center justify-center rounded-full bg-primary text-primary-fg"><Check aria-hidden="true" size={12} strokeWidth={3} /><span className="sr-only">{t('museum.visited')}</span></span>}
                 </span>
+                <span className="text-xs text-sub">{t('museum.room', { n: i + 1 })} · {t('museum.minutes', { n: exhibit.minutes })}</span>
+                <span className="text-[15px] font-semibold leading-snug">{pick(exhibit.title, language)}</span>
+                <span className="line-clamp-2 text-[13px] text-sub">{pick(exhibit.tagline, language)}</span>
               </Link>
             </li>
           )

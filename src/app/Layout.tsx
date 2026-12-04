@@ -1,60 +1,65 @@
-import { Link, NavLink, Outlet } from 'react-router'
+import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import { Flag, Home, Landmark, Search, TrainFront } from 'lucide-react'
 import { StatusBar } from './StatusBar'
 import { CrossingRuntime } from './CrossingRuntime'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { useEngine, useT } from './engine'
 import type { MessageKey } from '../lib/localization/messages'
 
-/** Passenger navigation. /jury is deliberately absent (spec v1.1 §3). */
-const NAV: { to: string; label: MessageKey }[] = [
-  { to: '/', label: 'nav.home' },
-  { to: '/prepare', label: 'nav.prepare' },
-  { to: '/crossing', label: 'nav.crossing' },
-  { to: '/crossing/museum', label: 'nav.museum' },
-  { to: '/crossing/hunt', label: 'nav.hunt' },
-  { to: '/arrival', label: 'nav.arrival' },
+/** Passenger tabs. /jury is deliberately absent (spec v1.1 §3); /prepare is reached from home. */
+const NAV: { to: string; label: MessageKey; icon: typeof Home }[] = [
+  { to: '/', label: 'nav.home', icon: Home },
+  { to: '/crossing', label: 'nav.crossing', icon: TrainFront },
+  { to: '/crossing/museum', label: 'nav.museum', icon: Landmark },
+  { to: '/crossing/hunt', label: 'nav.hunt', icon: Search },
+  { to: '/arrival', label: 'nav.arrival', icon: Flag },
 ]
 
 export function Layout() {
   const t = useT()
   const { tunnel } = useEngine()
+  const wide = useLocation().pathname === '/jury'
   return (
-    <div data-atmosphere={tunnel ? 'tunnel' : 'normal'} className="min-h-dvh text-sand">
-      <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-sand focus:p-2 focus:text-abyss">
+    <div data-atmosphere={tunnel ? 'tunnel' : 'normal'} className="min-h-dvh bg-canvas text-fg">
+      <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-primary focus:p-2 focus:text-primary-fg">
         {t('skip')}
       </a>
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-abyss/70 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <Link to="/" className="flex items-center gap-2 font-semibold tracking-[0.2em] uppercase" aria-label="Sous la Manche">
-            <span aria-hidden="true" className="relative inline-block h-7 w-7 rounded-full border-2 border-glow shadow-[0_0_14px_rgba(103,232,249,0.7)]">
-              <span className="absolute inset-1.5 rounded-full border border-glow/70" />
+      <header className="sticky top-0 z-30 border-b border-line bg-canvas/90 backdrop-blur-md">
+        <div className={`mx-auto flex items-center justify-between gap-3 px-4 py-2.5 ${wide ? 'max-w-6xl' : 'max-w-2xl'}`}>
+          <Link to="/" className="flex items-center gap-2.5">
+            <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-fg">
+              <TrainFront size={17} />
             </span>
-            <span aria-hidden="true" className="text-sm">Sous la Manche</span>
+            <span className="flex flex-col leading-tight">
+              <span className="text-[15px] font-semibold tracking-tight">Sous la Manche</span>
+              <span className="text-xs text-sub">Folkestone → Coquelles</span>
+            </span>
           </Link>
           <LanguageSwitcher />
-          <nav aria-label={t('nav.label')} className="w-full overflow-x-auto md:w-auto">
-            <ul className="flex gap-1 text-sm">
-              {NAV.map((item) => (
-                <li key={item.to}>
-                  <NavLink to={item.to} end
-                    className={({ isActive }) => `block whitespace-nowrap rounded-full px-3 py-1.5 transition ${isActive ? 'bg-white/10 font-semibold text-glow' : 'hover:bg-white/5'}`}>
-                    {t(item.label)}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
         </div>
-        <div className="mx-auto max-w-6xl px-4 pb-2">
+        <div className={`mx-auto px-4 pb-2 ${wide ? 'max-w-6xl' : 'max-w-2xl'}`}>
           <StatusBar />
         </div>
       </header>
-      <div className="mx-auto max-w-6xl px-4">
+      <div className={`mx-auto px-4 ${wide ? 'max-w-6xl' : 'max-w-2xl'}`}>
         <CrossingRuntime />
       </div>
-      <main id="contenu" className="mx-auto max-w-6xl px-4 pt-8 pb-36">
+      <main id="contenu" className={`mx-auto px-4 pt-4 pb-28 ${wide ? 'max-w-6xl' : 'max-w-2xl'}`}>
         <Outlet />
       </main>
+      <nav aria-label={t('nav.label')} className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
+        <ul className="mx-auto grid max-w-2xl grid-cols-5 gap-1 px-2 py-1.5">
+          {NAV.map(({ to, label, icon: Icon }) => (
+            <li key={to}>
+              <NavLink to={to} end
+                className={({ isActive }) => `flex h-full flex-col items-center gap-0.5 rounded-xl px-1 py-1.5 text-center text-[11px] leading-tight transition ${isActive ? 'bg-primary-soft font-semibold text-primary' : 'text-sub hover:text-fg'}`}>
+                <Icon aria-hidden="true" size={20} strokeWidth={1.9} />
+                {t(label)}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
   )
 }

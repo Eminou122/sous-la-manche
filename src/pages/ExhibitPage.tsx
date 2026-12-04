@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { ArrowLeft, ArrowRight, Lightbulb } from 'lucide-react'
 import { engine, useEngine, useT } from '../app/engine'
-import { ExhibitArt } from '../app/ExhibitIcon'
+import { Art } from '../app/Art'
+import { EXHIBIT_ART, ExhibitIcon } from '../app/ExhibitIcon'
 import { EXHIBITS } from '../content/exhibits'
 import { pick } from '../content/localized'
 import { isQuizCorrect } from '../lib/museum/progress'
@@ -23,8 +24,8 @@ export function ExhibitPage() {
   if (!exhibit) {
     return (
       <section>
-        <h1 className="text-2xl font-bold">{t('exhibit.notFound')}</h1>
-        <p className="mt-2">{t('exhibit.notFoundText')}</p>
+        <h1 className="text-[24px] font-semibold">{t('exhibit.notFound')}</h1>
+        <p className="mt-2 text-sub">{t('exhibit.notFoundText')}</p>
         <p className="mt-4"><Link to="/crossing/museum" className="underline">{t('exhibit.back')}</Link></p>
       </section>
     )
@@ -40,35 +41,43 @@ export function ExhibitPage() {
   const next = EXHIBITS[index + 1]
 
   return (
-    <article>
-      <p><Link to="/crossing/museum" className="inline-flex items-center gap-1 text-sm underline"><ArrowLeft aria-hidden="true" size={14} /> {t('exhibit.back')}</Link></p>
-      <header className="mt-4 grid items-center gap-6 md:grid-cols-[1fr_1.1fr]">
-        <ExhibitArt name={exhibit.icon} className="aspect-[16/10] md:order-last" />
-        <div>
-          <p className="eyebrow">{t('exhibit.room', { n: index + 1, minutes: exhibit.minutes })}</p>
-          <h1 className="mt-3 text-4xl font-bold sm:text-5xl">{pick(exhibit.title, language)}</h1>
-          <p className="mt-3 text-xl text-sand/80">{pick(exhibit.tagline, language)}</p>
+    <article className="flex flex-col gap-3">
+      <p><Link to="/crossing/museum" className="inline-flex min-h-8 items-center gap-1 text-sm text-sub hover:text-fg"><ArrowLeft aria-hidden="true" size={14} /> {t('exhibit.back')}</Link></p>
+      <header className="card overflow-hidden">
+        <Art name={EXHIBIT_ART[exhibit.icon]} className="w-full" />
+        <div className="flex items-start gap-3 p-3.5">
+          <ExhibitIcon name={exhibit.icon} />
+          <div>
+            <p className="eyebrow">{t('exhibit.room', { n: index + 1, minutes: exhibit.minutes })}</p>
+            <h1 className="text-[24px] font-semibold leading-tight">{pick(exhibit.title, language)}</h1>
+            <p className="mt-0.5 text-[15px] text-sub">{pick(exhibit.tagline, language)}</p>
+          </div>
         </div>
       </header>
 
-      {exhibit.sections.map((section) => (
-        <section key={section.heading.fr} className="mx-auto mt-10 max-w-2xl">
-          <h2 className="text-2xl font-semibold">{pick(section.heading, language)}</h2>
-          <p className="mt-3 text-lg leading-relaxed text-sand/85">{pick(section.body, language)}</p>
-        </section>
-      ))}
+      <div className="card divide-y divide-line">
+        {exhibit.sections.map((section, i) => (
+          <section key={section.heading.fr} className="flex gap-3 p-3.5">
+            <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center rounded-full bg-muted font-mono text-xs font-semibold text-sub">{i + 1}</span>
+            <div>
+              <h2 className="text-[16px] font-semibold">{pick(section.heading, language)}</h2>
+              <p className="mt-1 text-[15px] leading-relaxed text-sub">{pick(section.body, language)}</p>
+            </div>
+          </section>
+        ))}
+      </div>
 
-      <aside className="glass mx-auto mt-10 flex max-w-2xl gap-3 border-gold/40 p-5">
-        <Lightbulb aria-hidden="true" className="shrink-0 text-gold" />
+      <aside className="flex gap-3 rounded-[14px] bg-warm-soft p-3.5">
+        <Lightbulb aria-hidden="true" size={20} className="shrink-0 text-warm" />
         <div>
-          <h2 className="font-semibold">{t('exhibit.fact')}</h2>
-          <p>{pick(exhibit.fact, language)}</p>
+          <h2 className="text-sm font-semibold text-warm">{t('exhibit.fact')}</h2>
+          <p className="mt-0.5 text-[15px]">{pick(exhibit.fact, language)}</p>
         </div>
       </aside>
 
-      <section className="glass mx-auto mt-8 max-w-2xl p-6" data-testid="quiz" data-solved={solved}>
-        <h2 className="text-xl font-semibold">{t('exhibit.quiz')}</h2>
-        <p className="mt-2">{pick(exhibit.quiz.question, language)}</p>
+      <section className="card p-3.5" data-testid="quiz" data-solved={solved}>
+        <h2 className="text-[16px] font-semibold">{t('exhibit.quiz')}</h2>
+        <p className="mt-1 text-[15px]">{pick(exhibit.quiz.question, language)}</p>
         <div className="mt-3 flex flex-col gap-2">
           {exhibit.quiz.choices.map((choice, i) => (
             <button key={choice.fr} type="button" onClick={() => answer(i)} disabled={solved} aria-pressed={chosen === i}
@@ -77,14 +86,14 @@ export function ExhibitPage() {
             </button>
           ))}
         </div>
-        <p role="status" className="mt-3 min-h-6">
+        <p role="status" className={`mt-2 min-h-5 text-sm ${solved ? 'text-primary' : 'text-warm'}`}>
           {solved ? t('exhibit.correct', { explanation: pick(exhibit.quiz.explanation, language) }) : wrong ? t('exhibit.wrong') : ''}
         </p>
       </section>
 
-      <nav aria-label={t('museum.title')} className="mx-auto mt-10 flex max-w-2xl flex-wrap justify-between gap-3">
-        {prev ? <Link to={`/crossing/museum/${prev.id}`} className="inline-flex items-center gap-1 underline"><ArrowLeft aria-hidden="true" size={16} /> {t('exhibit.prev', { title: pick(prev.title, language) })}</Link> : <span />}
-        {next && <Link to={`/crossing/museum/${next.id}`} className="inline-flex items-center gap-1 underline">{t('exhibit.next', { title: pick(next.title, language) })} <ArrowRight aria-hidden="true" size={16} /></Link>}
+      <nav aria-label={t('museum.title')} className="grid grid-cols-2 gap-2">
+        {prev ? <Link to={`/crossing/museum/${prev.id}`} className="btn justify-start text-left text-sm"><ArrowLeft aria-hidden="true" size={16} className="shrink-0" /> {t('exhibit.prev', { title: pick(prev.title, language) })}</Link> : <span />}
+        {next && <Link to={`/crossing/museum/${next.id}`} className="btn btn-primary justify-end text-right text-sm">{t('exhibit.next', { title: pick(next.title, language) })} <ArrowRight aria-hidden="true" size={16} className="shrink-0" /></Link>}
       </nav>
     </article>
   )

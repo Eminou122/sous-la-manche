@@ -1,7 +1,6 @@
 import { useNavigate } from 'react-router'
-import { Landmark, PartyPopper, Search, Sparkles, Trophy } from 'lucide-react'
 import { engine, useEngine, useT } from '../app/engine'
-import { Portal } from '../app/Portal'
+import { Art } from '../app/Art'
 import { formatClock } from '../lib/crossing/session'
 import { huntComplete, quizScore } from '../lib/museum/progress'
 import { TREASURE } from '../content/hunt'
@@ -15,37 +14,52 @@ export function ArrivalPage() {
     engine.startCrossing()
     navigate('/crossing')
   }
+  const word = pick(TREASURE, language)
+  const stats = [
+    { value: `${progress.visited.length}/6`, label: t('arrival.stat.rooms'), full: t('arrival.rooms', { n: progress.visited.length }) },
+    { value: `${quizScore(progress)}/6`, label: t('arrival.stat.quiz'), full: t('arrival.quiz', { n: quizScore(progress) }) },
+    { value: `${progress.solved}/5`, label: t('arrival.stat.hunt'), full: t('arrival.hunt', { n: progress.solved }) },
+  ]
   return (
-    <section className="mx-auto max-w-3xl text-center">
-      {completed && (
-        <Portal className="mx-auto mb-6 h-40 w-40 rounded-full" rings={5}>
-          <PartyPopper aria-hidden="true" size={52} className="float text-gold" />
-        </Portal>
-      )}
-      <p className="eyebrow">Coquelles · France</p>
-      <h1 className="text-gradient mt-3 text-5xl font-bold sm:text-6xl">{t('arrival.title')}</h1>
-      <p className="mt-4 text-xl text-sand/85" data-testid="arrival-state" data-completed={completed}>
-        {completed ? t('arrival.done', { time: formatClock(elapsedMs) }) : t('arrival.notYet')}
-      </p>
+    <section className="flex flex-col gap-3">
+      <div>
+        <p className="eyebrow">Coquelles · France</p>
+        <h1 className="mt-0.5 text-[28px] font-semibold leading-tight">{t('arrival.title')}</h1>
+        <p className="mt-1 text-[15px] text-sub" data-testid="arrival-state" data-completed={completed}>
+          {completed ? t('arrival.done', { time: formatClock(elapsedMs) }) : t('arrival.notYet')}
+        </p>
+      </div>
       {completed && (
         <>
-          <section className="glass rise mt-10 overflow-hidden text-left" data-testid="souvenir">
-            <div className="flex items-center justify-between border-b border-white/10 bg-white/5 px-6 py-4">
-              <h2 className="text-xl font-semibold">{t('arrival.souvenir')}</h2>
-              <span aria-hidden="true" className="font-mono text-sm text-glow">FOLKESTONE → COQUELLES</span>
+          <section className="card rise overflow-hidden" data-testid="souvenir">
+            <h2 className="sr-only">{t('arrival.souvenir')}</h2>
+            <Art name="arrival" className="w-full" />
+            <div className="flex justify-between px-3.5 py-2.5 text-[13px]">
+              <span className="flex flex-col"><span className="text-sub">{t('arrival.from')}</span><span className="font-semibold">Folkestone</span></span>
+              <span className="flex flex-col items-end"><span className="text-sub">{t('arrival.title')}</span><span className="font-semibold">Coquelles</span></span>
             </div>
-            <ul className="grid gap-4 p-6 sm:grid-cols-3">
-              <li className="flex items-center gap-3"><Landmark aria-hidden="true" className="shrink-0 text-glow" /> {t('arrival.rooms', { n: progress.visited.length })}</li>
-              <li className="flex items-center gap-3"><Sparkles aria-hidden="true" className="shrink-0 text-glow" /> {t('arrival.quiz', { n: quizScore(progress) })}</li>
-              <li className="flex items-center gap-3"><Search aria-hidden="true" className="shrink-0 text-glow" /> {t('arrival.hunt', { n: progress.solved })}</li>
+            <div aria-hidden="true" className="mx-3.5 border-t border-dashed border-line" />
+            <ul className="grid grid-cols-3 divide-x divide-line py-3">
+              {stats.map(({ value, label, full }) => (
+                <li key={label} className="flex flex-col items-center gap-0.5 px-1 text-center">
+                  <span aria-hidden="true" className="font-mono text-[22px] font-semibold">{value}</span>
+                  <span aria-hidden="true" className="text-xs text-sub">{label}</span>
+                  <span className="sr-only">{full}</span>
+                </li>
+              ))}
             </ul>
             {huntComplete(progress) && (
-              <p className="flex items-center gap-3 border-t border-white/10 px-6 py-4 text-lg font-semibold text-gold">
-                <Trophy aria-hidden="true" className="shrink-0" /> {t('arrival.treasure', { word: pick(TREASURE, language) })}
-              </p>
+              <div className="flex items-center justify-between gap-3 border-t border-line px-3.5 py-3">
+                <p className="text-[13px] text-sub">{t('arrival.treasure', { word })}</p>
+                <span aria-hidden="true" className="flex gap-1">
+                  {[...word].map((l, i) => (
+                    <span key={i} className="flex h-9 w-[30px] items-center justify-center rounded-lg bg-primary font-mono text-base font-semibold text-primary-fg">{l}</span>
+                  ))}
+                </span>
+              </div>
             )}
           </section>
-          <button type="button" onClick={again} className="btn btn-primary mt-8">{t('arrival.again')}</button>
+          <button type="button" onClick={again} className="btn btn-primary w-full">{t('arrival.again')}</button>
         </>
       )}
     </section>

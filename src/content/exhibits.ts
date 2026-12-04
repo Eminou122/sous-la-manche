@@ -177,8 +177,8 @@ export const EXHIBITS: readonly Exhibit[] = [
       },
     ],
     fact: {
-      fr: 'En 1996, la Société américaine des ingénieurs civils a classé le tunnel sous la Manche parmi les sept merveilles du monde moderne.',
-      en: 'In 1996 the American Society of Civil Engineers named the Channel Tunnel one of the seven wonders of the modern world.',
+      fr: 'La Société américaine des ingénieurs civils a classé le tunnel sous la Manche parmi les sept merveilles du monde moderne.',
+      en: 'The American Society of Civil Engineers named the Channel Tunnel one of the seven wonders of the modern world.',
     },
     quiz: {
       question: { fr: 'Qui a inauguré le tunnel en 1994 ?', en: 'Who opened the tunnel in 1994?' },
