@@ -44,7 +44,7 @@ L'activité « Pause en famille » couvre les quatre formes citées par le sujet
 - **Préparer le mode hors ligne** (`/prepare`) : l'application vérifie réellement que tous ses fichiers sont enregistrés avant d'annoncer « Prêt hors ligne ».
 - **Suivre la traversée** (`/crossing`) : chronomètre, progression, prochaine étape et frise des événements.
 - **Visiter le musée embarqué** (`/crossing/museum`) : 6 salles sur l'histoire du tunnel, chacune avec un « Le saviez-vous ? » et un quiz. Juste du premier coup = 1 étoile.
-- **Jouer à la chasse au trésor** (`/crossing/hunt`) : 5 défis sur la carte du tunnel, chacun révèle une lettre du mot secret. Points par joueur, indice contre 1 point, tableau des scores à la fin.
+- **Jouer à la chasse au trésor** (`/crossing/hunt`) : 5 défis sur la carte du tunnel, chacun révèle une lettre du mot secret (la frise se remplit case par case, du plus ancien au plus récent). Points par joueur, indice contre 1 point, tableau des scores à la fin.
 - **Arriver** (`/arrival`) : un ticket souvenir avec les salles visitées, les bonnes réponses et le mot trouvé.
 - **Tout en français et en anglais**, avec le choix de langue conservé.
 
@@ -70,9 +70,17 @@ Lien d'évitement, une seule navigation principale, annonces pour lecteurs d'éc
 
 ## Technique
 
-React 19, TypeScript, Vite 7, Tailwind CSS 4, React Router. Aucun backend : tout fonctionne dans le navigateur. Hébergement Vercel.
+React 19, TypeScript, Vite 7, Tailwind CSS 4, React Router. Polices Geist et Geist Mono hébergées avec l'application (licence OFL) et enregistrées pour le hors ligne. Aucun backend : tout fonctionne dans le navigateur. Hébergement Vercel.
 
 Tests : 117 tests unitaires (Vitest) et 30 tests de bout en bout (Playwright, Chromium), dont de vrais rechargements hors ligne et des contrôles d'accessibilité.
+
+## Équipe Ashnan Devs
+
+| Contributeur | Contributions principales |
+|---|---|
+| [Eminou122](https://github.com/Eminou122) | Refonte de l'interface, musée et quiz étoilés, chasse au trésor en famille, mode sombre bleu nuit, documentation jury |
+| [abdallahi-abou-ba](https://github.com/abdallahi-abou-ba) | Socle de l'application, hors ligne (service worker), moteur de traversée, événements, langues, panneau jury, tests |
+| [itsoussamax1](https://github.com/itsoussamax1) | Annonces de traversée plus claires (« Jouer maintenant », vibration), message en cas de vraie perte de réseau, polices Geist, badges d'état compacts, finitions visuelles |
 
 ## Développement
 
