@@ -72,7 +72,7 @@ Lien d'évitement, une seule navigation principale, annonces pour lecteurs d'éc
 
 React 19, TypeScript, Vite 7, Tailwind CSS 4, React Router. Polices Geist et Geist Mono hébergées avec l'application (licence OFL) et enregistrées pour le hors ligne. Aucun backend : tout fonctionne dans le navigateur. Hébergement Vercel.
 
-Tests : 117 tests unitaires (Vitest) et 30 tests de bout en bout (Playwright, Chromium), dont de vrais rechargements hors ligne et des contrôles d'accessibilité.
+Tests : 120 tests unitaires (Vitest) et 30 tests de bout en bout (Playwright, Chromium), dont de vrais rechargements hors ligne et des contrôles d'accessibilité.
 
 ## Équipe Ashnan Devs
 
