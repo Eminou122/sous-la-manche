@@ -59,10 +59,7 @@ function TeamSetup({ t }: { t: Translate }) {
   ]
   return (
     <>
-      <div className="rise">
-        <h2 className="text-[22px] font-semibold leading-tight">{t('hunt.setup.title')}</h2>
-        <p className="mt-1 text-[15px] text-sub">{t('hunt.setup.text')}</p>
-      </div>
+      <p className="rise -mt-1 text-[15px] text-sub">{t('hunt.setup.text')}</p>
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-2 text-sm font-semibold text-sub">{t('hunt.setup.how')}</legend>
         <div className="grid grid-cols-2 gap-2">

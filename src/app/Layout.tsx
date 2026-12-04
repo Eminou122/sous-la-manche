@@ -20,7 +20,7 @@ const NAV: { to: string; label: MessageKey; icon: typeof TrainFront }[] = [
 
 export function Layout() {
   const t = useT()
-  const { tunnel } = useEngine()
+  const { tunnel, degradedOverlay } = useEngine()
   const wide = useLocation().pathname === '/jury'
   // The phone's browser bar follows the atmosphere (light ground by day, navy in the tunnel).
   useEffect(() => {
@@ -33,13 +33,13 @@ export function Layout() {
       </a>
       <header className="sticky top-0 z-30 border-b border-line bg-canvas/90 backdrop-blur-md">
         <div className={`mx-auto flex items-center justify-between gap-3 px-4 py-2.5 ${wide ? 'max-w-6xl' : 'max-w-2xl'}`}>
-          <Link to="/" className="flex items-center gap-2.5">
+          <Link to="/" className="flex min-w-0 items-center gap-2.5">
             <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-fg">
               <TrainFront size={17} />
             </span>
-            <span className="flex flex-col leading-tight">
+            <span className="flex min-w-0 flex-col whitespace-nowrap leading-tight">
               <span className="text-[15px] font-semibold tracking-tight">Sous la Manche</span>
-              <span className="text-xs text-sub">Folkestone → Coquelles</span>
+              <span className="truncate text-xs text-sub">Folkestone → Coquelles</span>
             </span>
           </Link>
           <LanguageSwitcher />
@@ -47,6 +47,12 @@ export function Layout() {
         <div className={`mx-auto px-4 pb-2 ${wide ? 'max-w-6xl' : 'max-w-2xl'}`}>
           <StatusBar />
         </div>
+        {/* Under the status badges, inside the sticky header: it never hides the app name or the language switch. */}
+        {degradedOverlay && (
+          <div data-testid="degraded-overlay" className="bg-signal px-4 py-1.5 text-center text-sm font-semibold text-[#1c1100]">
+            {t('overlay.degraded')}
+          </div>
+        )}
       </header>
       <div className={`mx-auto px-4 ${wide ? 'max-w-6xl' : 'max-w-2xl'}`}>
         <CrossingRuntime />
