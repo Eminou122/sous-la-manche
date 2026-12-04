@@ -55,7 +55,7 @@ test('treasure hunt: locked until the family break, 5 clues, treasure, arrival s
   // 1 · True or false. A wrong answer, then the hint points to the room that holds the answer.
   await page.getByRole('button', { name: 'Faux', exact: true }).click()
   await expect(page.getByText('Pas encore ! Essayez encore.')).toBeVisible()
-  await page.getByRole('button', { name: 'Indice (−1 point)' }).click()
+  await page.getByRole('button', { name: 'Indice', exact: true }).click()
   await expect(page.getByRole('link', { name: /Deux siècles de rêves/ })).toHaveAttribute('href', '/crossing/museum/le-reve')
   await page.getByRole('button', { name: 'Vrai', exact: true }).click()
   await expect(page.getByText('Bravo Léa ! Lettre C trouvée (+1).')).toBeVisible()

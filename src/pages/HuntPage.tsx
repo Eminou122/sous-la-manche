@@ -102,14 +102,6 @@ function TeamSetup({ t }: { t: Translate }) {
           )}
         </div>
       )}
-      <ol className="grid grid-cols-5 gap-1.5" aria-label={t('hunt.intro')}>
-        {CLUES.map((c, i) => (
-          <li key={i} className="flex flex-col items-center gap-1 rounded-xl bg-muted px-0.5 py-2 text-center">
-            <span className="font-mono text-xs font-semibold text-primary">{i + 1}</span>
-            <span className="text-[11px] leading-tight text-sub">{t(`hunt.kind.${c.kind}`)}</span>
-          </li>
-        ))}
-      </ol>
       <button type="button" onClick={start} className="btn btn-primary h-12 text-base">{t('hunt.setup.start')}</button>
     </>
   )
@@ -164,8 +156,8 @@ function Play({ t, language }: { t: Translate; language: Lang }) {
 
       <section data-testid="clue" data-index={index} data-kind={challenge.kind} aria-labelledby="clue-title" className="card flex flex-col gap-3 p-3.5">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold uppercase tracking-wide text-primary">{t('hunt.step', { n: index + 1, kind: t(`hunt.kind.${challenge.kind}`) })}</span>
-          <span className="text-xs text-sub">{t('hunt.points')}</span>
+          <span className="text-xs font-semibold uppercase tracking-wide text-primary">{t(`hunt.kind.${challenge.kind}`)}</span>
+          <span className="font-mono text-xs text-sub">{index + 1} / 5</span>
         </div>
         <h1 id="clue-title" className="text-[19px] font-semibold leading-snug tracking-tight">{pick(challenge.prompt, language)}</h1>
         <ChallengeInput key={index} challenge={challenge} t={t} language={language} solved={win !== null} submit={submit} />
@@ -180,11 +172,10 @@ function Play({ t, language }: { t: Translate; language: Lang }) {
         {win && (
           <div className="rise flex items-center gap-3 rounded-2xl border border-ok bg-ok-soft p-3">
             <span aria-hidden="true" className="pop flex size-12 shrink-0 items-center justify-center rounded-xl bg-ok font-mono text-2xl font-semibold text-card">{pick(challenge.letter, language)}</span>
-            <span className="flex flex-col gap-0.5">
+            <span className="flex flex-col">
               <span className="font-semibold">{together
                 ? t('hunt.correctTeam', { points: win.points, letter: pick(challenge.letter, language) })
                 : t('hunt.correct', { name: progress.team[win.turn], points: win.points, letter: pick(challenge.letter, language) })}</span>
-              <span className="text-sm text-sub">{pick(challenge.fact, language)}</span>
             </span>
           </div>
         )}
@@ -325,30 +316,37 @@ function ChallengeInput({ challenge, t, language, solved, submit }: { challenge:
       )
     }
     case 'order': {
+      const n = challenge.items.length
       const tap = (i: number) => {
         const next = [...picks, i]
         setPicks(next)
-        if (next.length === challenge.items.length && !submit(next)) setFailed(true)
+        if (next.length === n && !submit(next)) setFailed(true)
       }
+      const slotLook = solved ? 'border-2 border-ok bg-ok-soft' : failed ? 'border-2 border-bad bg-bad-soft shake' : ''
       return (
         <>
-          <div className="flex flex-col gap-2">
-            {challenge.items.map((item, i) => {
-              const rank = picks.indexOf(i)
-              const placed = rank >= 0
-              const label = pick(item.label, language)
+          <ol className="flex flex-col gap-1.5">
+            {challenge.items.map((_, k) => {
+              const item = picks[k] !== undefined ? challenge.items[picks[k]] : undefined
               return (
-                <button key={i} type="button" disabled={placed || solved || failed} onClick={() => tap(i)}
-                  aria-label={placed ? t('hunt.orderPlaced', { label, n: rank + 1 }) : label}
-                  className={`flex min-h-[50px] items-center gap-2.5 rounded-xl px-3 py-1.5 text-left text-[15px] font-medium transition ${solved ? optionLook('right') : failed ? optionLook('wrong', true) : placed ? 'border border-primary bg-primary-soft' : optionLook('idle')}`}>
-                  <span aria-hidden="true" className={`flex size-7 shrink-0 items-center justify-center rounded-lg text-sm font-semibold ${placed ? 'bg-primary text-primary-fg' : 'border-[1.5px] border-dashed border-line'}`}>{placed ? rank + 1 : ''}</span>
-                  <span className="flex-1">{label}</span>
-                  {solved && <span className="font-mono text-[13px] font-semibold text-sub">{item.year}</span>}
-                </button>
+                <li key={k} className={`flex min-h-11 items-center gap-2.5 rounded-xl px-2.5 text-[15px] ${item ? slotLook || 'border border-primary bg-primary-soft' : k === picks.length ? 'border-2 border-dashed border-primary' : 'border border-dashed border-line'}`}>
+                  <span aria-hidden="true" className={`flex size-7 shrink-0 items-center justify-center rounded-lg font-mono text-sm font-semibold ${item ? 'bg-primary text-primary-fg' : 'bg-muted text-sub'}`}>{k + 1}</span>
+                  {item ? <span className="flex-1 font-medium">{pick(item.label, language)}</span>
+                    : <span className="flex-1 text-sm text-sub">{k === 0 ? t('hunt.oldest') : k === n - 1 ? t('hunt.newest') : ''}</span>}
+                  {item && solved && <span className="font-mono text-[13px] font-semibold text-sub">{item.year}</span>}
+                </li>
               )
             })}
-          </div>
-          {failed ? retry : !solved && <p className="text-[13px] text-sub">{t('hunt.orderHelp')}</p>}
+          </ol>
+          {!solved && !failed && (
+            <div className="flex flex-wrap gap-2">
+              {challenge.items.map((item, i) => picks.includes(i) ? null : (
+                <button key={i} type="button" onClick={() => tap(i)}
+                  className="min-h-11 rounded-full border border-line bg-card px-3.5 text-left text-sm font-medium shadow-[0_2px_0_var(--border)] hover:border-primary">{pick(item.label, language)}</button>
+              ))}
+            </div>
+          )}
+          {failed && retry}
         </>
       )
     }
@@ -403,7 +401,6 @@ function Treasure({ t, language }: { t: Translate; language: Lang }) {
             <span key={i} style={{ animationDelay: `${i * 0.1}s` }} className="pop flex h-[54px] items-center justify-center rounded-xl bg-primary font-mono text-[26px] font-semibold text-primary-fg">{letter}</span>
           ))}
         </div>
-        <p className="text-[15px] text-sub">{pick(CLUES[CLUES.length - 1].fact, language)}</p>
       </div>
       {progress.team.length > 0 && (
         <section aria-labelledby="team-score" className="card flex flex-col gap-2.5 p-3.5">
