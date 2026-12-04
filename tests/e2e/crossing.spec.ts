@@ -40,7 +40,7 @@ test('jury triggers events in any order; the latest transition sets scenario and
   await expect(page.getByTestId('jury-status')).toHaveAttribute('data-status', 'active')
 
   // Out of story order: French return first, then tunnel.
-  await page.getByRole('button', { name: 'Trigger: Return to French interface' }).click()
+  await page.getByRole('button', { name: 'Trigger: Back on the French side' }).click()
   await expect(page.getByTestId('jury-scenario')).toHaveAttribute('data-state', 'connected')
   await page.getByRole('button', { name: 'Déclencher : Passage dans le tunnel' }).click()
   await expect(page.getByTestId('jury-scenario')).toHaveAttribute('data-state', 'offline')
@@ -143,7 +143,7 @@ test('jury jumps to French return early: the scheduled tunnel no longer drags th
   await page.clock.install()
   await page.goto('/jury')
   await page.getByRole('button', { name: 'Démarrer une traversée' }).click()
-  await page.getByRole('button', { name: 'Trigger: Return to French interface' }).click()
+  await page.getByRole('button', { name: 'Trigger: Back on the French side' }).click()
   await page.getByRole('button', { name: 'Vitesse ×60' }).click()
   await page.clock.runFor(8_000) // 07:00 passes on the demo clock
   await expect(page.locator('tr[data-event="tunnel"]')).toContainText('sans effet')

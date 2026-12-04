@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
-import { Wifi, WifiLow, WifiOff, CircleHelp } from 'lucide-react'
+import { Wifi, WifiLow, WifiOff, CircleHelp, TrainFront } from 'lucide-react'
 import { useActualConnectivity } from '../lib/connectivity/useActualConnectivity'
 import type { ActualConnectivity } from '../lib/connectivity/connectivity'
 import { applyUpdate, registerServiceWorker, shouldShowUpdateBanner, watchForUpdate } from '../lib/offline/serviceWorker'
@@ -26,16 +26,23 @@ export function StatusBar() {
 
   const Icon = ICONS[actual]
   const scenario = snapshot.degradedOverlay && !snapshot.override ? t('scenario.remous') : t(`scenario.${snapshot.scenario}`)
+  const actualFull = t(`actual.${actual}`)
+  const scenarioFull = `${t('scenario.label', { value: scenario })}${snapshot.override ? ` ${t('scenario.override')}` : ''}`
   return (
     <div className="flex flex-wrap items-center gap-1.5 text-xs">
-      {/* Truthful device connectivity, independent of the simulated crossing scenario. */}
-      <p role="status" data-testid="actual-connectivity" data-state={actual} className="badge">
+      {/* Truthful device connectivity, independent of the simulated crossing scenario.
+          Short text on screen so both fit one row on a phone; the full sentence for screen readers and on hover. */}
+      <p role="status" data-testid="actual-connectivity" data-state={actual} className="badge" title={actualFull}>
         <span aria-hidden="true" className={`size-[7px] rounded-full ${DOTS[actual]}`} />
-        <Icon aria-hidden="true" size={14} className="text-sub" /> {t(`actual.${actual}`)}
+        <Icon aria-hidden="true" size={14} className="text-sub" />
+        <span aria-hidden="true" className="sm:hidden">{t(`actual.short.${actual}`)}</span>
+        <span className="max-sm:sr-only">{actualFull}</span>
       </p>
       {snapshot.session && (
-        <p data-testid="scenario" data-state={snapshot.scenario} data-degraded={snapshot.degradedOverlay} className="badge text-sub">
-          {t('scenario.label', { value: scenario })} {snapshot.override && t('scenario.override')}
+        <p data-testid="scenario" data-state={snapshot.scenario} data-degraded={snapshot.degradedOverlay} className="badge text-sub" title={scenarioFull}>
+          <TrainFront aria-hidden="true" size={14} />
+          <span aria-hidden="true" className="sm:hidden">{t('scenario.short', { value: scenario })}{snapshot.override && ' *'}</span>
+          <span className="max-sm:sr-only">{scenarioFull}</span>
         </p>
       )}
       {reg && shouldShowUpdateBanner(pathname, snapshot.active, updateWaiting) && (

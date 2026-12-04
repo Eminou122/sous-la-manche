@@ -19,8 +19,8 @@ SOUS LA MANCHE prolonge son idée : un **musée embarqué** consacré à une gra
 |---|---|---|
 | 00:00 | 🇬🇧 Contrôle britannique | L'interface passe en anglais. Un bouton « Undo: keep French » reste disponible 10 secondes. |
 | 07:00 | 🌑 Passage dans le tunnel | Le réseau simulé est coupé et toute l'interface passe en mode sombre (bleu nuit, aux couleurs du mode clair). |
-| 10:00 | 🌊 Remous sous la Manche | L'écran tremble légèrement (pas si le système demande moins d'animations) et un bandeau signale la connexion dégradée. |
-| 17:00 | 🎲 Pause en famille | La chasse au trésor s'ouvre : un jeu en famille (2 à 4 joueurs qui se passent le téléphone, ou tous ensemble) avec 5 défis variés hors ligne : vrai ou faux, frise à remettre en ordre, carte à toucher, énigme et lettres mêlées. Les réponses se cachent dans le musée. |
+| 10:00 | 🌊 Remous sous la Manche | L'écran tremble légèrement et le téléphone vibre (ni l'un ni l'autre si le système demande moins d'animations) ; un bandeau signale la connexion dégradée. |
+| 17:00 | 🎲 Pause en famille | La chasse au trésor s'ouvre : un jeu en famille (2 à 4 joueurs qui se passent le téléphone, ou tous ensemble) avec 5 défis variés hors ligne : vrai ou faux, frise à remettre en ordre, carte à toucher, énigme et lettres mêlées. Les réponses se cachent dans le musée. La carte d'annonce propose « Jouer maintenant » pour y aller en un geste. |
 | 27:00 | 🇫🇷 Retour côté français | Retour au français, au réseau et au mode clair. |
 | 35:00 | Arrivée | Page d'arrivée avec un souvenir de traversée. |
 
@@ -33,7 +33,7 @@ Chaque événement s'annonce par une carte illustrée avec un titre et une phras
 | Fonctionnement hors connexion ou très dégradé | Service worker : toute l'application (musée, chasse, traversée) se recharge et fonctionne sans réseau. Testé avec de vrais rechargements hors ligne. |
 | Maintien des fonctionnalités essentielles | Rien ne dépend du réseau : progression, musée, jeux et souvenir sont gardés sur l'appareil. |
 | Réaction à plusieurs événements de la traversée | Les 5 événements du sujet (tableau ci-dessus), déclenchés par l'horloge de la traversée ou depuis `/jury`. |
-| Messages clairs, compréhension immédiate | Une carte illustrée par événement (titre + une phrase), deux indicateurs séparés « connexion réelle » / « réseau simulé », bandeau de connexion dégradée. |
+| Messages clairs, compréhension immédiate | Une carte illustrée par événement (titre + une phrase), deux indicateurs séparés « connexion réelle » / « réseau simulé », bandeau de connexion dégradée, et un message rassurant dès que l'appareil perd vraiment le réseau. |
 | Intégration cohérente avec le sujet principal | Un musée embarqué dans l'esprit de CHRONOS 2046, avec un lien « Retour à CHRONOS 2046 ». |
 | Usage familial et bilingue | Chasse au trésor à plusieurs joueurs, quiz étoilés, interface entière en français et en anglais. |
 
@@ -60,6 +60,7 @@ L'activité « Pause en famille » couvre les quatre formes citées par le sujet
 
 - Un service worker enregistre toute l'application à l'installation. La liste des fichiers et le numéro de version sont générés à chaque build.
 - Rechargement et navigation fonctionnent sans réseau. La progression (traversée, musée, chasse) est conservée sur l'appareil, sans compte ni serveur.
+- Si l'appareil perd vraiment le réseau, un message l'annonce clairement et rassure : musée, chasse et progression continuent de fonctionner.
 - Deux indicateurs distincts : la **connexion réelle** de l'appareil, mesurée par une petite requête jamais servie depuis le cache, et le **réseau simulé** de la traversée.
 - Une nouvelle version n'est installée que sur demande, jamais pendant une traversée.
 

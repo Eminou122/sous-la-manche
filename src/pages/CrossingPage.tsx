@@ -13,8 +13,7 @@ export function CrossingPage() {
   return (
     <section className="flex flex-col gap-3">
       <div>
-        <p className="eyebrow">Folkestone → Coquelles</p>
-        <h1 className="mt-0.5 text-[28px] font-semibold leading-tight">{t('crossing.title')}</h1>
+        <h1 className="text-[28px] font-semibold leading-tight">{t('crossing.title')}</h1>
       </div>
       {!session || (!active && !completed) ? (
         <div className="card overflow-hidden">
@@ -39,11 +38,11 @@ export function CrossingPage() {
             <div className="p-3.5">
               <dl className="grid grid-cols-2 gap-3">
                 <div>
-                  <dt className="eyebrow">{t('crossing.elapsed')}</dt>
+                  <dt className="stat-label">{t('crossing.elapsed')}</dt>
                   <dd><span role="timer" data-testid="elapsed" className="font-mono text-3xl font-semibold tabular-nums">{formatClock(elapsedMs)}</span></dd>
                 </div>
                 <div className="text-right">
-                  <dt className="eyebrow">{t('crossing.remaining')}</dt>
+                  <dt className="stat-label">{t('crossing.remaining')}</dt>
                   <dd><span role="timer" data-testid="remaining" className="font-mono text-3xl font-semibold tabular-nums text-sub">{formatClock(remainingMs)}</span></dd>
                 </div>
               </dl>
