@@ -34,6 +34,7 @@ const fr = {
   'arrival.stat.quiz': 'Bonnes réponses',
   'arrival.stat.hunt': 'Énigmes',
   'arrival.from': 'Départ',
+  'chronos.back': 'Retour à CHRONOS 2046, notre projet principal',
   'undo.fr': 'Annuler : garder le français',
   'undo.en': 'Annuler : garder l’anglais',
 
@@ -213,6 +214,7 @@ const en: Record<MessageKey, string> = {
   'arrival.stat.quiz': 'Right answers',
   'arrival.stat.hunt': 'Riddles',
   'arrival.from': 'Departure',
+  'chronos.back': 'Back to CHRONOS 2046, our main project',
   'undo.fr': 'Undo: keep French',
   'undo.en': 'Undo: keep English',
 
