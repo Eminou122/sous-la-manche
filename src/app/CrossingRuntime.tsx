@@ -44,7 +44,8 @@ export function CrossingRuntime() {
       if (event.silent) return
       const switched = LANGUAGE_EVENTS[event.id] !== undefined && event.previousLanguage !== event.language
       const notice: Notice = { key: `${event.id}:${event.record.at}`, id: event.id, undoTo: switched ? event.previousLanguage : undefined }
-      setNotices((current) => [...current.filter((n) => n.id !== event.id), notice])
+      // Only the newest card: events fired in quick succession (jury demo) must not pile up and cover the phone screen.
+      setNotices([notice])
       later(() => setNotices((current) => current.filter((n) => n !== notice)), UNDO_WINDOW_MS)
       if (event.id === 'remous') {
         // CSS applies the animation only without prefers-reduced-motion.
