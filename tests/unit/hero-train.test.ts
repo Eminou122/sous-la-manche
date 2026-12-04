@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { trainTransform } from '../../src/app/Art'
 import { ART } from '../../src/app/artwork'
+import { journeyProgress } from '../../src/lib/events/events'
 
 const at = (p: number) => trainTransform(p).match(/translate\(([\d.]+) ([\d.]+)\) rotate\((-?[\d.]+)\)/)!.slice(1).map(Number)
 
@@ -21,5 +22,18 @@ describe('hero train', () => {
   })
   it('still finds the train in the generated artwork', () => {
     expect(ART.hero.body).toContain('rotate(7 140 121)')
+  })
+})
+
+describe('journeyProgress', () => {
+  const rec = { at: 0, source: 'manual' as const }
+  it('follows the clock while no event is ahead of it', () => {
+    expect(journeyProgress({ 'british-control': rec }, 3.5 * 60_000)).toBeCloseTo(0.1)
+  })
+  it('jumps to the latest event the jury triggered early', () => {
+    expect(journeyProgress({ 'british-control': rec, 'family-break': rec }, 24_000)).toBeCloseTo(17 / 35)
+  })
+  it('never goes past the end', () => {
+    expect(journeyProgress({ arrival: rec }, 40 * 60_000)).toBe(1)
   })
 })

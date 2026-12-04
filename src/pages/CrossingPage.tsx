@@ -3,7 +3,7 @@ import { Check } from 'lucide-react'
 import { engine, useEngine, useT } from '../app/engine'
 import { Art } from '../app/Art'
 import { CROSSING_DURATION_MS, formatClock } from '../lib/crossing/session'
-import { EVENTS } from '../lib/events/events'
+import { EVENTS, journeyProgress } from '../lib/events/events'
 
 export function CrossingPage() {
   const t = useT()
@@ -34,7 +34,7 @@ export function CrossingPage() {
       ) : (
         <>
           <div className="card overflow-hidden">
-            <Art name="hero" className="w-full" progress={elapsedMs / CROSSING_DURATION_MS} />
+            <Art name="hero" className="w-full" progress={journeyProgress(session.events, elapsedMs)} />
             <div className="p-3.5">
               <dl className="grid grid-cols-2 gap-3">
                 <div>
