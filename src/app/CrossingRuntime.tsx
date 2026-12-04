@@ -127,11 +127,6 @@ export function CrossingRuntime() {
           })}
         </div>
       </section>
-      {snapshot.degradedOverlay && (
-        <div data-testid="degraded-overlay" className="pointer-events-none fixed inset-x-0 top-0 z-40 bg-signal p-2 text-center text-sm font-semibold text-[#1c1100]">
-          {t('overlay.degraded')}
-        </div>
-      )}
     </>
   )
 }
