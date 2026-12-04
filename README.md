@@ -20,7 +20,7 @@ SOUS LA MANCHE prolonge son idée : un **musée embarqué** consacré à une gra
 | 00:00 | 🇬🇧 Contrôle britannique | L'interface passe en anglais. Un bouton « Undo: keep French » reste disponible 10 secondes. |
 | 07:00 | 🌑 Passage dans le tunnel | Le réseau simulé est coupé et toute l'interface passe en mode sombre (bleu nuit, aux couleurs du mode clair). |
 | 10:00 | 🌊 Remous sous la Manche | L'écran tremble légèrement (pas si le système demande moins d'animations) et un bandeau signale la connexion dégradée. |
-| 17:00 | 🎲 Pause en famille | La chasse au trésor s'ouvre : 5 énigmes hors ligne dont les réponses se cachent dans le musée. |
+| 17:00 | 🎲 Pause en famille | La chasse au trésor s'ouvre : un jeu en famille (2 à 4 joueurs qui se passent le téléphone, ou tous ensemble) avec 5 défis variés hors ligne : vrai ou faux, frise à remettre en ordre, carte à toucher, énigme et lettres mêlées. Les réponses se cachent dans le musée. |
 | 27:00 | 🇫🇷 Retour côté français | Retour au français, au réseau et au mode clair. |
 | 35:00 | Arrivée | Page d'arrivée avec un souvenir de traversée. |
 
@@ -30,8 +30,8 @@ Chaque événement s'annonce par une carte illustrée avec un titre et une phras
 
 - **Préparer le mode hors ligne** (`/prepare`) : l'application vérifie réellement que tous ses fichiers sont enregistrés avant d'annoncer « Prêt hors ligne ».
 - **Suivre la traversée** (`/crossing`) : chronomètre, progression, prochaine étape et frise des événements.
-- **Visiter le musée embarqué** (`/crossing/museum`) : 6 salles sur l'histoire du tunnel, chacune avec un « Le saviez-vous ? » et un quiz.
-- **Jouer à la chasse au trésor** (`/crossing/hunt`) : 5 énigmes qui révèlent le mot secret.
+- **Visiter le musée embarqué** (`/crossing/museum`) : 6 salles sur l'histoire du tunnel, chacune avec un « Le saviez-vous ? » et un quiz. Juste du premier coup = 1 étoile.
+- **Jouer à la chasse au trésor** (`/crossing/hunt`) : 5 défis sur la carte du tunnel, chacun révèle une lettre du mot secret. Points par joueur, indice contre 1 point, tableau des scores à la fin.
 - **Arriver** (`/arrival`) : un ticket souvenir avec les salles visitées, les bonnes réponses et le mot trouvé.
 - **Tout en français et en anglais**, avec le choix de langue conservé.
 

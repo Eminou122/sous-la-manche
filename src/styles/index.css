@@ -15,7 +15,10 @@
   --color-warm: var(--warm);
   --color-warm-soft: var(--warm-soft);
   --color-signal: var(--signal);
-  --color-ok: #16a34a;
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
   --font-sans: Geist, "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "Geist Mono", "Cascadia Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
@@ -26,6 +29,8 @@
   --bg: #f6f4ef; --card: #ffffff; --border: #e3ded3; --muted: #efebe3; --fg: #0f1b2d; --sub: #4b5565;
   --primary: #1d4ed8; --primary-fg: #ffffff; --primary-soft: rgb(29 78 216 / 0.08);
   --warm: #92400e; --warm-soft: #fef3c7; --signal: #d97706;
+  --ok: #15803d; --ok-soft: #dcfce7; --bad: #b91c1c; --bad-soft: #fee2e2;
+  --player-1: #1d4ed8; --player-2: #b45309; --player-3: #0f766e; --player-4: #9d174d; --player-fg: #ffffff;
   --il-sky-top: #c9e0f1; --il-sky-bot: #eef5fa; --il-sun: #f2b705; --il-cloud: #ffffff; --il-sea: #3a7ca5; --il-sea-deep: #2b5f82;
   --il-foam: #e8f2f8; --il-cliff: #ffffff; --il-cliff-shade: #d6d7d1; --il-grass: #7fa65a; --il-land: #c9b58f;
   --il-chalk1: #eae2cf; --il-chalk2: #ded2b8; --il-chalk3: #d0c2a2; --il-strata: #bfae88; --il-tunnel: #263241; --il-ring: #3a4859;
@@ -38,6 +43,8 @@
     --bg: #ffffff; --card: #ffffff; --border: #111827; --muted: #f3f4f6; --fg: #000000; --sub: #1f2937;
     --primary: #1e40af; --primary-fg: #ffffff; --primary-soft: rgb(30 64 175 / 0.1);
     --warm: #7c2d12; --warm-soft: #ffedd5; --signal: #b45309;
+    --ok: #166534; --ok-soft: #dcfce7; --bad: #991b1b; --bad-soft: #fee2e2;
+    --player-1: #1e40af; --player-2: #92400e; --player-3: #115e59; --player-4: #831843; --player-fg: #ffffff;
     --il-sky-top: #dbeafe; --il-sky-bot: #ffffff; --il-sun: #facc15; --il-cloud: #ffffff; --il-sea: #1e40af; --il-sea-deep: #1e3a8a;
     --il-foam: #ffffff; --il-cliff: #ffffff; --il-cliff-shade: #9ca3af; --il-grass: #15803d; --il-land: #a16207;
     --il-chalk1: #f5f0e6; --il-chalk2: #e7dcc6; --il-chalk3: #d6c5a3; --il-strata: #78716c; --il-tunnel: #000000; --il-ring: #374151;
@@ -52,6 +59,8 @@
   --bg: #0b1424; --card: #111d31; --border: #22314a; --muted: #18263d; --fg: #f6f4ef; --sub: #a9b4c6;
   --primary: #7da2ff; --primary-fg: #0b1424; --primary-soft: rgb(125 162 255 / 0.14);
   --warm: #f2c46d; --warm-soft: rgb(242 183 5 / 0.12); --signal: #f2b705;
+  --ok: #4ade80; --ok-soft: rgb(74 222 128 / 0.12); --bad: #f87171; --bad-soft: rgb(248 113 113 / 0.12);
+  --player-1: #7da2ff; --player-2: #f2c46d; --player-3: #5eead4; --player-4: #f9a8d4; --player-fg: #0b1424;
   --il-sky-top: #1b2d45; --il-sky-bot: #14233a; --il-sun: #f2b705; --il-cloud: #2a3b55; --il-sea: #2b5f82; --il-sea-deep: #1e4561;
   --il-foam: #9cc3da; --il-cliff: #e8e4da; --il-cliff-shade: #5b6b82; --il-grass: #5e8043; --il-land: #8c7a5b;
   --il-chalk1: #3b3529; --il-chalk2: #332e24; --il-chalk3: #2b271f; --il-strata: #5c5240; --il-tunnel: #060c17; --il-ring: #263241;
@@ -173,4 +182,20 @@ h1, h2, h3 {
   40% { transform: translateX(4px); }
   60% { transform: translateX(-3px); }
   80% { transform: translateX(2px); }
+}
+
+/* Game feedback: a wrong answer shakes, a win pops; both skipped for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .shake { animation: slm-shake 400ms ease-in-out; }
+  .pop { animation: pop 450ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .pulse { animation: pulse 1.6s ease-in-out infinite; }
+}
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
 }

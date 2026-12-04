@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { Check, Clock, Sparkles, WifiOff } from 'lucide-react'
+import { Check, Clock, Sparkles, Star, WifiOff } from 'lucide-react'
 import { useEngine, useT } from '../app/engine'
 import { Art } from '../app/Art'
 import { ExhibitIcon } from '../app/ExhibitIcon'
@@ -51,7 +51,10 @@ export function MuseumPage() {
                 className="card flex h-full flex-col gap-1.5 p-3 transition hover:border-primary">
                 <span className="flex items-center justify-between">
                   <ExhibitIcon name={exhibit.icon} />
+                  <span className="flex items-center gap-1">
+                  {progress.stars.includes(exhibit.id) && <span className="flex size-5 items-center justify-center rounded-full bg-warm-soft text-warm"><Star aria-hidden="true" size={12} className="fill-current" /><span className="sr-only">{t('museum.star')}</span></span>}
                   {visited && <span className="flex size-5 items-center justify-center rounded-full bg-primary text-primary-fg"><Check aria-hidden="true" size={12} strokeWidth={3} /><span className="sr-only">{t('museum.visited')}</span></span>}
+                  </span>
                 </span>
                 <span className="text-xs text-sub">{t('museum.room', { n: i + 1 })} · {t('museum.minutes', { n: exhibit.minutes })}</span>
                 <span className="text-[15px] font-semibold leading-snug">{pick(exhibit.title, language)}</span>
