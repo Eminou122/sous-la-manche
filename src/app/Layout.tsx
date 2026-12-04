@@ -1,18 +1,20 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
-import { Flag, Home, Landmark, Search, TrainFront } from 'lucide-react'
+import { Landmark, Search, TrainFront } from 'lucide-react'
 import { StatusBar } from './StatusBar'
 import { CrossingRuntime } from './CrossingRuntime'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { useEngine, useT } from './engine'
 import type { MessageKey } from '../lib/localization/messages'
 
-/** Passenger tabs. /jury is deliberately absent (spec v1.1 §3); /prepare is reached from home. */
-const NAV: { to: string; label: MessageKey; icon: typeof Home }[] = [
-  { to: '/', label: 'nav.home', icon: Home },
+/**
+ * Passenger tabs: only the three things a passenger does during the crossing.
+ * Home is the header logo; /arrival opens by itself at 35:00 and from the crossing page;
+ * /prepare is reached from home; /jury is deliberately absent (spec v1.1 §3).
+ */
+const NAV: { to: string; label: MessageKey; icon: typeof TrainFront }[] = [
   { to: '/crossing', label: 'nav.crossing', icon: TrainFront },
   { to: '/crossing/museum', label: 'nav.museum', icon: Landmark },
   { to: '/crossing/hunt', label: 'nav.hunt', icon: Search },
-  { to: '/arrival', label: 'nav.arrival', icon: Flag },
 ]
 
 export function Layout() {
@@ -48,7 +50,7 @@ export function Layout() {
         <Outlet />
       </main>
       <nav aria-label={t('nav.label')} className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
-        <ul className="mx-auto grid max-w-2xl grid-cols-5 gap-1 px-2 py-1.5">
+        <ul className="mx-auto grid max-w-2xl grid-cols-3 gap-1 px-2 py-1.5">
           {NAV.map(({ to, label, icon: Icon }) => (
             <li key={to}>
               <NavLink to={to} end
