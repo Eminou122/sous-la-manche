@@ -45,3 +45,9 @@ The tests were checked against deliberate regressions: a catch-all rewrite makes
 - Navigations are always answered from the cached shell, so a new deployment reaches visitors only through the service-worker update, not by reloading. This is intended.
 - The update banner currently appears on every page. Restricting it to the landing page when no crossing is active belongs to Milestone 1, once sessions exist.
 - `lucide-react` is used only for the connectivity icon so far.
+
+## Deployment verification
+
+- Vercel project connected to the repository.
+- Preview deployment verification pending.
+- Real-device airplane-mode verification pending.
