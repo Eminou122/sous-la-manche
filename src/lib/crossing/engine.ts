@@ -4,7 +4,8 @@ import { EVENTS, runScheduler, triggerEvent, type EventId, type EventRecord, typ
 import { resolveScenario, type ScenarioState } from '../connectivity/scenario'
 import type { ConnectivityScenario } from '../connectivity/connectivity'
 import { isLanguagePreference, preferenceStamp, resolveLanguage, type Lang } from '../localization/language'
-import { answerQuiz, bindProgress, isMuseumProgress, solveClue, visit, type MuseumProgress } from '../museum/progress'
+import { answerQuiz, bindProgress, isMuseumProgress, restartHunt, setTeam, solveClue, visit, type MuseumProgress } from '../museum/progress'
+import type { Answer } from '../../content/hunt'
 import { DEFAULT_JURY, isJuryState, juryElapsed, pauseClock, resumeClock, setMultiplier, type JuryClock, type JuryState, type Multiplier } from '../jury/juryClock'
 
 export type Snapshot = ScenarioState & {
@@ -147,17 +148,19 @@ export function createEngine(store: KeyValueStore, now: () => number = Date.now,
     visitExhibit: (id: string) => updateProgress((p) => visit(p, id)),
     answerQuiz: (id: string, choice: number) => updateProgress((p) => answerQuiz(p, id, choice)),
     /** Hunt answers count only during an active crossing once the family break has opened it. */
-    solveClue(index: number, choice: number): boolean {
+    solveClue(index: number, answer: Answer, hinted = false): boolean {
       const session = loadSession()
       if (!isActive(session) || !session.events['family-break']) return false
       let correct = false
       updateProgress((p) => {
-        const result = solveClue(p, index, choice)
+        const result = solveClue(p, index, answer, hinted)
         correct = result.correct
         return result.progress
       })
       return correct
     },
+    setTeam: (names: string[]) => updateProgress((p) => setTeam(p, names)),
+    restartHunt: () => updateProgress(restartHunt),
     jury: {
       tick: juryTick,
       resume() {

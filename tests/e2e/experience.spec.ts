@@ -1,7 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { EXHIBITS } from '../../src/content/exhibits'
-import { CLUES } from '../../src/content/hunt'
 import { prepareOffline } from './helpers'
 
 const h1 = (page: Page, name: string | RegExp) => page.getByRole('heading', { level: 1, name })
@@ -20,6 +19,7 @@ test('museum: 6 rooms, room pages, quiz, visits counted, bilingual', async ({ pa
   await expect(page.getByTestId('quiz')).toContainText('Pas tout à fait')
   await page.getByRole('button', { name: 'Environ 50 km' }).click()
   await expect(page.getByTestId('quiz')).toHaveAttribute('data-solved', 'true')
+  await expect(page.getByTestId('quiz')).toContainText('sans étoile cette fois')
   await expectNoAxeViolations(page)
 
   await page.getByRole('link', { name: /Salle suivante/ }).click()
@@ -42,17 +42,42 @@ test('treasure hunt: locked until the family break, 5 clues, treasure, arrival s
   await page.goto('/jury')
   await page.getByRole('button', { name: 'Déclencher : Pause en famille' }).click()
   await page.goto('/crossing/hunt')
+
+  // Team setup: two players take turns.
+  await expect(page.getByTestId('hunt')).toHaveAttribute('data-state', 'setup')
+  await page.getByRole('textbox', { name: 'Joueur 1' }).fill('Léa')
+  await page.getByRole('textbox', { name: 'Joueur 2' }).fill('Tom')
+  await page.getByRole('button', { name: 'C’est parti !' }).click()
   await expect(page.getByTestId('hunt')).toHaveAttribute('data-state', 'playing')
+  await expectNoAxeViolations(page)
 
-  // A wrong answer points to the room that holds the answer.
-  await page.getByRole('button', { name: CLUES[0].choices[1].fr }).click()
-  await expect(page.getByRole('link', { name: /Aller voir la salle/ })).toHaveAttribute('href', '/crossing/museum/le-reve')
+  const clue = page.getByTestId('clue')
+  // 1 · True or false. A wrong answer, then the hint points to the room that holds the answer.
+  await page.getByRole('button', { name: 'Faux', exact: true }).click()
+  await expect(page.getByText('Pas encore ! Essayez encore.')).toBeVisible()
+  await page.getByRole('button', { name: 'Indice (−1 point)' }).click()
+  await expect(page.getByRole('link', { name: /Deux siècles de rêves/ })).toHaveAttribute('href', '/crossing/museum/le-reve')
+  await page.getByRole('button', { name: 'Vrai', exact: true }).click()
+  await expect(page.getByText('Bravo Léa ! Lettre C trouvée (+1).')).toBeVisible()
+  await page.getByRole('button', { name: 'Passer le téléphone à Tom' }).click()
 
-  for (const [i, clue] of CLUES.entries()) {
-    await expect(page.getByTestId('clue')).toHaveAttribute('data-index', String(i))
-    await page.getByRole('button', { name: clue.choices[clue.answer].fr, exact: true }).click()
+  // 2 · Put in order: 1802, 1986, 1990, 1994.
+  await expect(clue).toHaveAttribute('data-kind', 'order')
+  for (const name of ['Premier projet, avec des chevaux', 'Traité de Canterbury', 'Jonction des tunneliers sous la mer', 'Inauguration par la reine et le président']) {
+    await clue.getByRole('button', { name, exact: true }).click()
   }
+  await expect(page.getByText('Bravo Tom ! Lettre R trouvée (+2).')).toBeVisible()
+  await page.getByRole('button', { name: 'Passer le téléphone à Léa' }).click()
+
+  // 3 · Tap the map, 4 · riddle, 5 · scrambled letters.
+  await page.getByRole('button', { name: 'Point B, au milieu de la Manche' }).click()
+  await page.getByRole('button', { name: 'Passer le téléphone à Tom' }).click()
+  await page.getByRole('button', { name: 'la fumée', exact: true }).click()
+  await page.getByRole('button', { name: 'Passer le téléphone à Léa' }).click()
+  await expect(clue).toHaveAttribute('data-kind', 'letters')
+  for (const letter of 'CRAIE') await page.getByRole('button', { name: `Lettre ${letter}` }).click()
   await expect(page.getByTestId('treasure')).toContainText('CRAIE')
+  await expect(page.getByText('Léa · chef de mission')).toBeVisible() // 1 + 2 + 2 = 5 points against Tom's 4
   await expectNoAxeViolations(page)
 
   await page.goto('/jury')

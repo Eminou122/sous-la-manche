@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { ArrowLeft, ArrowRight, Lightbulb } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Lightbulb, Star, X } from 'lucide-react'
+import { buzz } from '../app/buzz'
 import { engine, useEngine, useT } from '../app/engine'
 import { Art } from '../app/Art'
 import { EXHIBIT_ART, ExhibitIcon } from '../app/ExhibitIcon'
@@ -14,10 +15,10 @@ export function ExhibitPage() {
   const { language, progress } = useEngine()
   const index = EXHIBITS.findIndex((e) => e.id === exhibitId)
   const exhibit = EXHIBITS[index]
-  const [wrong, setWrong] = useState(false)
+  const [tried, setTried] = useState<number[]>([])
 
   useEffect(() => {
-    setWrong(false)
+    setTried([])
     if (exhibitId) engine.visitExhibit(exhibitId)
   }, [exhibitId])
 
@@ -33,9 +34,12 @@ export function ExhibitPage() {
 
   const solved = isQuizCorrect(progress, exhibit.id)
   const chosen = progress.quiz[exhibit.id]
+  const starred = progress.stars.includes(exhibit.id)
+  const wrong = !solved && tried.length > 0
   const answer = (choice: number) => {
     engine.answerQuiz(exhibit.id, choice)
-    setWrong(choice !== exhibit.quiz.answer)
+    setTried((list) => [...list, choice])
+    buzz(choice === exhibit.quiz.answer ? 40 : [30, 60, 30])
   }
   const prev = EXHIBITS[index - 1]
   const next = EXHIBITS[index + 1]
@@ -75,20 +79,45 @@ export function ExhibitPage() {
         </div>
       </aside>
 
-      <section className="card p-3.5" data-testid="quiz" data-solved={solved}>
-        <h2 className="text-[16px] font-semibold">{t('exhibit.quiz')}</h2>
-        <p className="mt-1 text-[15px]">{pick(exhibit.quiz.question, language)}</p>
-        <div className="mt-3 flex flex-col gap-2">
-          {exhibit.quiz.choices.map((choice, i) => (
-            <button key={choice.fr} type="button" onClick={() => answer(i)} disabled={solved} aria-pressed={chosen === i}
-              className={`choice ${solved && i === exhibit.quiz.answer ? 'choice-right' : ''}`}>
-              {pick(choice, language)}
-            </button>
-          ))}
+      <section className="card flex flex-col gap-3 p-4" data-testid="quiz" data-solved={solved}>
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold text-primary">{t('exhibit.quiz')}</h2>
+          <span className="flex items-center gap-1.5 text-xs font-medium text-sub">
+            <Star aria-hidden="true" size={13} className="fill-current text-warm" /> {t('exhibit.starRule')}
+          </span>
         </div>
-        <p role="status" className={`mt-2 min-h-5 text-sm ${solved ? 'text-primary' : 'text-warm'}`}>
-          {solved ? t('exhibit.correct', { explanation: pick(exhibit.quiz.explanation, language) }) : wrong ? t('exhibit.wrong') : ''}
-        </p>
+        <p className="text-[19px] font-semibold leading-snug tracking-tight">{pick(exhibit.quiz.question, language)}</p>
+        <div className="flex flex-col gap-2.5">
+          {exhibit.quiz.choices.map((choice, i) => {
+            const right = solved && i === exhibit.quiz.answer
+            const bad = !right && (tried.includes(i) || (chosen === i && !solved))
+            const look = right ? 'border-2 border-ok bg-ok-soft' : bad ? `border-2 border-bad bg-bad-soft ${tried.at(-1) === i ? 'shake' : ''}` : solved ? 'border-line bg-card opacity-55' : 'border-line bg-card hover:border-primary hover:bg-primary-soft'
+            return (
+              <button key={choice.fr} type="button" onClick={() => answer(i)} disabled={solved || bad} aria-pressed={chosen === i || tried.includes(i)}
+                className={`flex min-h-[54px] items-center gap-3 rounded-[14px] border px-3 py-2 text-left text-base font-medium transition ${look}`}>
+                <span aria-hidden="true" className={`flex size-[30px] shrink-0 items-center justify-center rounded-[9px] text-sm font-semibold ${right ? 'bg-ok text-card' : bad ? 'bg-bad text-card' : 'bg-muted text-sub'}`}>
+                  {right ? <Check size={16} strokeWidth={2.6} /> : bad ? <X size={16} strokeWidth={2.6} /> : 'ABCD'[i]}
+                </span>
+                <span className="flex-1">{pick(choice, language)}</span>
+              </button>
+            )
+          })}
+        </div>
+        <div role="status" aria-live="polite">
+          {wrong && <p className="rise rounded-xl bg-bad-soft p-3 text-[15px]">{t('exhibit.wrong')}</p>}
+          {solved && (
+            <div className="rise flex items-start gap-3 rounded-xl bg-ok-soft p-3">
+              <span aria-hidden="true" className={`pop flex size-9 shrink-0 items-center justify-center rounded-xl ${starred ? 'bg-warm-soft text-warm' : 'bg-muted text-sub'}`}>
+                <Star size={20} className="fill-current" />
+              </span>
+              <div>
+                <p className="text-[15px] font-semibold">{t(starred ? 'exhibit.star' : 'exhibit.noStar')}</p>
+                <p className="mt-0.5 text-sm text-sub">{pick(exhibit.quiz.explanation, language)}</p>
+              </div>
+            </div>
+          )}
+        </div>
+        <p className="text-xs text-sub">{t('exhibit.starsLabel', { n: progress.stars.length })}</p>
       </section>
 
       <nav aria-label={t('museum.title')} className="grid grid-cols-2 gap-2">
